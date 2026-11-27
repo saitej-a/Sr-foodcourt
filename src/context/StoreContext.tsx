@@ -13,7 +13,7 @@ import type {
 } from '../types'
 
 const STORAGE_KEYS = {
-  menu: 'sr_food_court_menu_v1',
+  menu: 'sr_food_court_menu_v3',
   locations: 'sr_food_court_locations_v1',
   tray: 'sr_food_court_tray_v1',
   language: 'sr_food_court_lang_v1',
@@ -141,8 +141,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'idli',
     nameEn: 'Idli',
     nameTe: 'ఇడ్లీ',
-    halfPrice: 30,
-    fullPrice: 50,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'idli',
     ...PRESET_DEFAULTS.idli,
@@ -151,8 +152,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'vada',
     nameEn: 'Vada',
     nameTe: 'వడ',
-    halfPrice: 35,
-    fullPrice: 60,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'vada',
     ...PRESET_DEFAULTS.vada,
@@ -161,8 +163,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'bonda',
     nameEn: 'Bonda',
     nameTe: 'బోండా',
-    halfPrice: 35,
-    fullPrice: 60,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'bonda',
     ...PRESET_DEFAULTS.bonda,
@@ -171,8 +174,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'pesarattu',
     nameEn: 'Pesarattu',
     nameTe: 'పెసరట్టు',
-    halfPrice: 40,
-    fullPrice: 70,
+    halfPrice: 45,
+    fullPrice: 45,
+    allowHalfPlate: false,
     available: true,
     modelPreset: 'pesarattu',
     ...PRESET_DEFAULTS.pesarattu,
@@ -181,8 +185,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'dosa',
     nameEn: 'Dosa',
     nameTe: 'దోస',
-    halfPrice: 40,
-    fullPrice: 70,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'dosa',
     ...PRESET_DEFAULTS.dosa,
@@ -191,8 +196,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'puri',
     nameEn: 'Puri',
     nameTe: 'పూరీ',
-    halfPrice: 40,
-    fullPrice: 70,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'puri',
     ...PRESET_DEFAULTS.puri,
@@ -201,8 +207,9 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     id: 'uthappa',
     nameEn: 'Uthappa',
     nameTe: 'ఊతప్పం',
-    halfPrice: 45,
-    fullPrice: 80,
+    halfPrice: 20,
+    fullPrice: 40,
+    allowHalfPlate: true,
     available: true,
     modelPreset: 'uthappa',
     ...PRESET_DEFAULTS.uthappa,
@@ -245,6 +252,7 @@ function hydrateMenuItem(item: MenuItem): MenuItem {
   const presetInfo = PRESET_DEFAULTS[item.modelPreset] ?? PRESET_DEFAULTS.dosa
   return {
     ...item,
+    allowHalfPlate: item.allowHalfPlate ?? item.id !== 'pesarattu',
     category: item.category ?? presetInfo.category,
     descriptionEn: item.descriptionEn ?? presetInfo.descriptionEn,
     descriptionTe: item.descriptionTe ?? presetInfo.descriptionTe,
@@ -388,16 +396,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const toggleLanguage = () => setLanguage((prev) => (prev === 'en' ? 'te' : 'en'))
 
   const addToTray = (itemId: string, plate: PlateType) => {
+    const targetItem = menuItems.find((m) => m.id === itemId)
+    const effectivePlate: PlateType = targetItem?.allowHalfPlate === false ? 'full' : plate
     setTray((prev) => {
-      const existing = prev.find((entry) => entry.itemId === itemId && entry.plate === plate)
+      const existing = prev.find(
+        (entry) => entry.itemId === itemId && entry.plate === effectivePlate
+      )
       if (existing) {
         return prev.map((entry) =>
-          entry.itemId === itemId && entry.plate === plate
+          entry.itemId === itemId && entry.plate === effectivePlate
             ? { ...entry, quantity: entry.quantity + 1 }
             : entry
         )
       }
-      return [...prev, { itemId, plate, quantity: 1 }]
+      return [...prev, { itemId, plate: effectivePlate, quantity: 1 }]
     })
   }
 

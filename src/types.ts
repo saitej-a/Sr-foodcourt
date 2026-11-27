@@ -21,6 +21,7 @@ export interface MenuItem {
   nameTe: string
   halfPrice: number
   fullPrice: number
+  allowHalfPlate?: boolean
   available: boolean
   modelPreset: FoodModelPreset
   category?: DishCategory

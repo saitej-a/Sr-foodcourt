@@ -55,6 +55,10 @@ export default {
           DEFAULT: '#2D5A36',
           soft: '#E4EFE6',
         },
+        ferrari: {
+          DEFAULT: '#FF2800',
+          deep: '#D40000',
+        },
         tawa: '#191613',
         cotton: '#FAF6EE',
       },

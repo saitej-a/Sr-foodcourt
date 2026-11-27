@@ -42,8 +42,9 @@ const EMPTY_DISH: Omit<MenuItem, 'id'> = {
   descriptionEn: '',
   descriptionTe: '',
   category: 'tawa',
-  halfPrice: 40,
-  fullPrice: 70,
+  halfPrice: 20,
+  fullPrice: 40,
+  allowHalfPlate: true,
   available: true,
   modelPreset: 'dosa',
 }
@@ -131,6 +132,7 @@ export function AdminPanel() {
       category: item.category ?? 'tawa',
       halfPrice: item.halfPrice,
       fullPrice: item.fullPrice,
+      allowHalfPlate: item.allowHalfPlate ?? true,
       available: item.available,
       modelPreset: item.modelPreset,
     })

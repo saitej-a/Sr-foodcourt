@@ -115,15 +115,15 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
     case 'idli': {
       const coords: [number, number, number][] = isFull
         ? [
-            [-0.45, -0.05, -0.28],
-            [-0.45, -0.05, 0.28],
-            [0.08, -0.05, -0.25],
-            [0.08, -0.05, 0.28],
-          ]
+          [-0.45, -0.05, -0.28],
+          [-0.45, -0.05, 0.28],
+          [0.08, -0.05, -0.25],
+          [0.08, -0.05, 0.28],
+        ]
         : [
-            [-0.3, -0.05, -0.15],
-            [0.14, -0.05, 0.18],
-          ]
+          [-0.3, -0.05, -0.15],
+          [0.14, -0.05, 0.18],
+        ]
       return (
         <group>
           {coords.map((pos, i) => (
@@ -147,15 +147,15 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
     case 'vada': {
       const coords: [number, number, number][] = isFull
         ? [
-            [-0.46, -0.08, -0.28],
-            [-0.42, -0.08, 0.3],
-            [0.08, -0.08, -0.26],
-            [0.1, -0.08, 0.32],
-          ]
+          [-0.46, -0.08, -0.28],
+          [-0.42, -0.08, 0.3],
+          [0.08, -0.08, -0.26],
+          [0.1, -0.08, 0.32],
+        ]
         : [
-            [-0.32, -0.08, -0.12],
-            [0.12, -0.08, 0.18],
-          ]
+          [-0.32, -0.08, -0.12],
+          [0.12, -0.08, 0.18],
+        ]
       return (
         <group>
           {coords.map((pos, i) => (
@@ -186,17 +186,17 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
     case 'bonda': {
       const coords: [number, number, number][] = isFull
         ? [
-            [-0.46, -0.02, -0.24],
-            [-0.44, -0.02, 0.28],
-            [-0.04, -0.02, 0.02],
-            [0.18, -0.02, -0.34],
-            [0.18, -0.02, 0.36],
-          ]
+          [-0.46, -0.02, -0.24],
+          [-0.44, -0.02, 0.28],
+          [-0.04, -0.02, 0.02],
+          [0.18, -0.02, -0.34],
+          [0.18, -0.02, 0.36],
+        ]
         : [
-            [-0.38, -0.02, -0.16],
-            [-0.24, -0.02, 0.26],
-            [0.1, -0.02, 0.04],
-          ]
+          [-0.38, -0.02, -0.16],
+          [-0.24, -0.02, 0.26],
+          [0.1, -0.02, 0.04],
+        ]
       return (
         <group>
           {coords.map((pos, i) => (
@@ -242,9 +242,9 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
       const cones: { pos: [number, number, number]; rot: [number, number, number]; len: number }[] =
         isFull
           ? [
-              { pos: [-0.24, 0.06, -0.14], rot: [0.18, 0.3, Math.PI / 2.25], len: 1.25 },
-              { pos: [-0.14, 0.16, 0.22], rot: [-0.12, -0.25, Math.PI / 2.35], len: 1.12 },
-            ]
+            { pos: [-0.24, 0.06, -0.14], rot: [0.18, 0.3, Math.PI / 2.25], len: 1.25 },
+            { pos: [-0.14, 0.16, 0.22], rot: [-0.12, -0.25, Math.PI / 2.35], len: 1.12 },
+          ]
           : [{ pos: [-0.2, 0.08, 0.04], rot: [0.12, 0.25, Math.PI / 2.25], len: 1.15 }]
       return (
         <group>
@@ -266,14 +266,14 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
     case 'puri': {
       const coords: [number, number, number][] = isFull
         ? [
-            [-0.42, -0.02, -0.24],
-            [-0.28, 0.04, 0.26],
-            [0.08, 0.02, -0.04],
-          ]
+          [-0.42, -0.02, -0.24],
+          [-0.28, 0.04, 0.26],
+          [0.08, 0.02, -0.04],
+        ]
         : [
-            [-0.36, -0.02, -0.12],
-            [0.02, 0.02, 0.16],
-          ]
+          [-0.36, -0.02, -0.12],
+          [0.02, 0.02, 0.16],
+        ]
       return (
         <group>
           {coords.map((pos, i) => (
@@ -296,9 +296,9 @@ function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: Plate
     case 'uthappa': {
       const discs: [number, number, number][] = isFull
         ? [
-            [-0.24, -0.11, -0.1],
-            [-0.14, -0.01, 0.16],
-          ]
+          [-0.24, -0.11, -0.1],
+          [-0.14, -0.01, 0.16],
+        ]
         : [[-0.2, -0.11, 0.04]]
       return (
         <group>
@@ -378,10 +378,12 @@ export function FoodViewer3D() {
   if (!viewerState) return null
 
   const { item, plate } = viewerState
+  const halfAllowed = item.allowHalfPlate !== false
+  const effectivePlate: PlateType = halfAllowed ? plate : 'full'
   const itemName = language === 'te' ? item.nameTe : item.nameEn
   const secondaryName = language === 'en' ? item.nameTe : item.nameEn
   const description = language === 'te' ? item.descriptionTe : item.descriptionEn
-  const activePrice = plate === 'half' ? item.halfPrice : item.fullPrice
+  const activePrice = effectivePlate === 'half' ? item.halfPrice : item.fullPrice
   const pairedItems = ACCOMPANIMENTS.filter((acc) => item.pairings?.includes(acc.id))
 
   return (
@@ -481,11 +483,10 @@ export function FoodViewer3D() {
                       key={key}
                       type="button"
                       onClick={() => setAngle(key)}
-                      className={`tap-target rounded px-2 py-1 text-[11px] font-semibold transition-colors ${
-                        angle === key
-                          ? 'bg-tawa text-cotton'
-                          : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
-                      } ${language === 'te' ? 'telugu-text' : ''}`}
+                      className={`tap-target rounded px-2 py-1 text-[11px] font-semibold transition-colors ${angle === key
+                        ? 'bg-tawa text-cotton'
+                        : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
+                        } ${language === 'te' ? 'telugu-text' : ''}`}
                     >
                       {label}
                     </button>
@@ -512,9 +513,8 @@ export function FoodViewer3D() {
 
               {description && (
                 <p
-                  className={`copy-pretty text-xs leading-relaxed text-muted-foreground ${
-                    language === 'te' ? 'telugu-text' : ''
-                  }`}
+                  className={`copy-pretty text-xs leading-relaxed text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+                    }`}
                 >
                   {description}
                 </p>
@@ -542,19 +542,29 @@ export function FoodViewer3D() {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => openViewer(item, 'half')}
-                    className={`tap-target rounded-md border p-3 text-left transition-colors ${
-                      plate === 'half'
+                    disabled={!halfAllowed}
+                    onClick={() => {
+                      if (halfAllowed) openViewer(item, 'half')
+                    }}
+                    className={`tap-target rounded-md border p-3 text-left transition-colors ${!halfAllowed
+                      ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
+                      : effectivePlate === 'half'
                         ? 'border-tawa bg-tawa text-cotton'
                         : 'border-border bg-background text-foreground hover:border-tawa'
-                    }`}
+                      }`}
                   >
                     <div
-                      className={`text-xs font-medium ${
-                        plate === 'half' ? 'text-cotton/75' : 'text-muted-foreground'
-                      } ${language === 'te' ? 'telugu-text' : ''}`}
+                      className={`flex items-center justify-between gap-1 text-xs font-medium ${effectivePlate === 'half' && halfAllowed
+                        ? 'text-cotton/75'
+                        : 'text-muted-foreground'
+                        } ${language === 'te' ? 'telugu-text' : ''}`}
                     >
-                      {t.halfPlate}
+                      <span>{t.halfPlate}</span>
+                      {!halfAllowed && (
+                        <span className="text-[10px] font-semibold uppercase text-terracotta">
+                          {t.halfUnavailable}
+                        </span>
+                      )}
                     </div>
                     <div className="mt-0.5 font-mono text-lg font-bold tabular-nums">
                       ₹{item.halfPrice}
@@ -564,16 +574,14 @@ export function FoodViewer3D() {
                   <button
                     type="button"
                     onClick={() => openViewer(item, 'full')}
-                    className={`tap-target rounded-md border p-3 text-left transition-colors ${
-                      plate === 'full'
-                        ? 'border-tawa bg-tawa text-cotton'
-                        : 'border-border bg-background text-foreground hover:border-tawa'
-                    }`}
+                    className={`tap-target rounded-md border p-3 text-left transition-colors ${effectivePlate === 'full'
+                      ? 'border-tawa bg-tawa text-cotton'
+                      : 'border-border bg-background text-foreground hover:border-tawa'
+                      }`}
                   >
                     <div
-                      className={`text-xs font-medium ${
-                        plate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
-                      } ${language === 'te' ? 'telugu-text' : ''}`}
+                      className={`text-xs font-medium ${effectivePlate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
+                        } ${language === 'te' ? 'telugu-text' : ''}`}
                     >
                       {t.fullPlate}
                     </div>
@@ -592,7 +600,7 @@ export function FoodViewer3D() {
                 size="lg"
                 disabled={!item.available}
                 onClick={() => {
-                  addToTray(item.id, plate)
+                  addToTray(item.id, effectivePlate)
                   closeViewer()
                 }}
               >

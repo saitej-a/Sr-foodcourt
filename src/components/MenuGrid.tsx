@@ -20,9 +20,16 @@ const PRESET_SWATCH: Record<FoodModelPreset, string> = {
 
 function MenuCard({ item }: { item: MenuItem }) {
   const { language, t, tray, addToTray, updateTrayQuantity, openViewer } = useStore()
+  const halfAllowed = item.allowHalfPlate !== false
   const [selectedPlate, setSelectedPlate] = useState<PlateType>('full')
   const [justAdded, setJustAdded] = useState(false)
   const timerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (!halfAllowed && selectedPlate === 'half') {
+      setSelectedPlate('full')
+    }
+  }, [halfAllowed, selectedPlate])
 
   useEffect(() => {
     return () => {
@@ -51,9 +58,8 @@ function MenuCard({ item }: { item: MenuItem }) {
 
   return (
     <Card
-      className={`flex h-full flex-col justify-between hover:border-tawa/60 hover:shadow-md ${
-        !item.available ? 'opacity-65' : ''
-      }`}
+      className={`flex h-full flex-col justify-between hover:border-tawa/60 hover:shadow-md ${!item.available ? 'opacity-65' : ''
+        }`}
     >
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
@@ -70,9 +76,8 @@ function MenuCard({ item }: { item: MenuItem }) {
                 {primaryName}
               </CardTitle>
               <p
-                className={`mt-0.5 text-xs font-medium text-muted-foreground ${
-                  language === 'en' ? 'telugu-text' : ''
-                }`}
+                className={`mt-0.5 text-xs font-medium text-muted-foreground ${language === 'en' ? 'telugu-text' : ''
+                  }`}
               >
                 {secondaryName}
               </p>
@@ -97,9 +102,8 @@ function MenuCard({ item }: { item: MenuItem }) {
 
         {description && (
           <p
-            className={`copy-pretty mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground ${
-              language === 'te' ? 'telugu-text' : ''
-            }`}
+            className={`copy-pretty mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+              }`}
           >
             {description}
           </p>
@@ -112,19 +116,27 @@ function MenuCard({ item }: { item: MenuItem }) {
             type="button"
             role="radio"
             aria-checked={selectedPlate === 'half'}
-            onClick={() => setSelectedPlate('half')}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              selectedPlate === 'half'
+            disabled={!halfAllowed}
+            onClick={() => {
+              if (halfAllowed) setSelectedPlate('half')
+            }}
+            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${!halfAllowed
+              ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
+              : selectedPlate === 'half'
                 ? 'border-tawa bg-tawa text-cotton'
                 : 'border-border bg-background text-foreground hover:border-tawa/50'
-            }`}
+              }`}
           >
             <div
-              className={`text-[11px] font-medium ${
-                selectedPlate === 'half' ? 'text-cotton/75' : 'text-muted-foreground'
-              } ${language === 'te' ? 'telugu-text' : ''}`}
+              className={`flex items-center justify-between gap-1 text-[11px] font-medium ${selectedPlate === 'half' && halfAllowed ? 'text-cotton/75' : 'text-muted-foreground'
+                } ${language === 'te' ? 'telugu-text' : ''}`}
             >
-              {t.halfPlate}
+              <span>{t.halfPlate}</span>
+              {!halfAllowed && (
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-terracotta">
+                  {t.halfUnavailable}
+                </span>
+              )}
             </div>
             <div className="mt-0.5 font-mono text-base font-bold tabular-nums">
               ₹{item.halfPrice}
@@ -136,16 +148,14 @@ function MenuCard({ item }: { item: MenuItem }) {
             role="radio"
             aria-checked={selectedPlate === 'full'}
             onClick={() => setSelectedPlate('full')}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              selectedPlate === 'full'
-                ? 'border-tawa bg-tawa text-cotton'
-                : 'border-border bg-background text-foreground hover:border-tawa/50'
-            }`}
+            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedPlate === 'full'
+              ? 'border-tawa bg-tawa text-cotton'
+              : 'border-border bg-background text-foreground hover:border-tawa/50'
+              }`}
           >
             <div
-              className={`text-[11px] font-medium ${
-                selectedPlate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
-              } ${language === 'te' ? 'telugu-text' : ''}`}
+              className={`text-[11px] font-medium ${selectedPlate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
+                } ${language === 'te' ? 'telugu-text' : ''}`}
             >
               {t.fullPlate}
             </div>
@@ -247,16 +257,14 @@ export function MenuGrid() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
         <div>
           <h2
-            className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${
-              language === 'te' ? 'telugu-text' : ''
-            }`}
+            className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${language === 'te' ? 'telugu-text' : ''
+              }`}
           >
             {t.menuTitle}
           </h2>
           <p
-            className={`mt-1 text-sm font-medium text-muted-foreground ${
-              language === 'te' ? 'telugu-text' : ''
-            }`}
+            className={`mt-1 text-sm font-medium text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+              }`}
           >
             {t.menuSubtitle}
           </p>
@@ -276,11 +284,10 @@ export function MenuGrid() {
               type="button"
               onClick={() => setCategoryFilter(cat.key)}
               aria-pressed={categoryFilter === cat.key}
-              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                categoryFilter === cat.key
-                  ? 'border-tawa bg-tawa text-cotton'
-                  : 'border-border bg-card text-foreground/80 hover:border-tawa/50 hover:text-foreground'
-              } ${language === 'te' ? 'telugu-text' : ''}`}
+              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${categoryFilter === cat.key
+                ? 'border-tawa bg-tawa text-cotton'
+                : 'border-border bg-card text-foreground/80 hover:border-tawa/50 hover:text-foreground'
+                } ${language === 'te' ? 'telugu-text' : ''}`}
             >
               {cat.label}
             </button>
@@ -290,11 +297,10 @@ export function MenuGrid() {
             type="button"
             onClick={() => setAvailableOnly((v) => !v)}
             aria-pressed={availableOnly}
-            className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              availableOnly
-                ? 'border-leaf bg-leaf-soft text-leaf'
-                : 'border-border bg-card text-muted-foreground hover:border-tawa/50 hover:text-foreground'
-            } ${language === 'te' ? 'telugu-text' : ''}`}
+            className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${availableOnly
+              ? 'border-leaf bg-leaf-soft text-leaf'
+              : 'border-border bg-card text-muted-foreground hover:border-tawa/50 hover:text-foreground'
+              } ${language === 'te' ? 'telugu-text' : ''}`}
           >
             {t.menuAvailableOnly}
           </button>

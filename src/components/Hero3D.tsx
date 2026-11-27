@@ -481,16 +481,29 @@ export function Hero3D() {
     document.getElementById('menu-section')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const highlightTarget = language === 'te' ? 'రాజారాంపల్లి' : 'RAJARAMPALLI'
+  const highlightIdx = t.heroTitle.indexOf(highlightTarget)
+
   return (
     <section className="overflow-x-hidden border-b border-border bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:py-12">
         {/* Left: Direct Editorial Copy */}
         <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
           <h1
-            className={`heading-balance font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-[2.75rem] ${language === 'te' ? 'telugu-text leading-[1.22]' : 'leading-[1.06]'
+            className={`heading-balance font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-[2.75rem] ${language === 'te' ? 'telugu-text leading-[1.28]' : 'leading-[1.12]'
               }`}
           >
-            {t.heroTitle}
+            {highlightIdx === -1 ? (
+              t.heroTitle
+            ) : (
+              <>
+                {t.heroTitle.slice(0, highlightIdx)}
+                <span className="inline-block rounded-md border border-ferrari bg-ferrari-deep px-2.5 py-0.5 text-white shadow-sm">
+                  {highlightTarget}
+                </span>
+                {t.heroTitle.slice(highlightIdx + highlightTarget.length)}
+              </>
+            )}
           </h1>
 
           <p
