@@ -14,7 +14,7 @@ export const TRANSLATIONS = {
     heroStatusOpen: 'Open Daily · 6:00 AM – 2:00 PM',
     heroTitle: 'Fresh & best in quality tiffins in RAJARAMPALLI',
     heroSubtitle:
-      'From a seasoned cast-iron griddle on State Highway 7 in Velgatoor — crisp dosas, pillow-soft idli, golden medu vada, and green moong pesarattu made fresh from 6:00 AM.',
+      'From our seasoned cast-iron griddles on State Highway 7 in Rajarampalli, Velgatoor — crisp dosas, pillow-soft idli, golden medu vada, and green moong pesarattu made fresh from 6:00 AM.',
     heroLocation: 'SH 7, Velgatoor, Telangana 505416',
     heroAddressLabel: 'Address',
     heroHoursLabel: 'Hours',
@@ -142,7 +142,7 @@ export const TRANSLATIONS = {
     heroStatusOpen: 'ప్రతిరోజూ · ఉదయం 6:00 – మధ్యాహ్నం 2:00',
     heroTitle: 'రాజారాంపల్లిలో తాజా & అత్యుత్తమ నాణ్యత గల టిఫిన్లు',
     heroSubtitle:
-      'వెల్గటూర్ SH 7 హైవే వద్ద రుచికరమైన దోశలు, మృదువైన ఇడ్లీలు, క్రిస్పీ వడలు మరియు పెసరట్టు ఉదయం 6:00 నుండి తాజాగా తయారు చేయబడతాయి.',
+      'రాజారాంపల్లి, వెల్గటూర్ SH 7 హైవే వద్ద రుచికరమైన దోశలు, మృదువైన ఇడ్లీలు, క్రిస్పీ వడలు మరియు పెసరట్టు ఉదయం 6:00 నుండి తాజాగా తయారు చేయబడతాయి.',
     heroLocation: 'SH 7, వెల్గటూర్, తెలంగాణ 505416',
     heroAddressLabel: 'చిరునామా',
     heroHoursLabel: 'సమయం',

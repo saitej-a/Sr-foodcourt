@@ -1,0 +1,16 @@
+{
+  "name": "S R Food Court — Morning Tiffins",
+  "short_name": "SR Food Court",
+  "description": "Fresh South Indian breakfast & morning tiffins in Rajarampalli, Velgatoor, Telangana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23191613'/%3E%3Ccircle cx='96' cy='96' r='66' fill='none' stroke='%23D99226' stroke-width='7'/%3E%3Ctext x='96' y='114' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='64' fill='%23FAF6EE'%3ESR%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
