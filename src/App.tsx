@@ -1,0 +1,69 @@
+import { Suspense, lazy } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { StoreProvider, useStore, PRIMARY_PHONE } from '@/context/StoreContext'
+import { Header } from '@/components/Header'
+import { Hero3D } from '@/components/Hero3D'
+import { MenuGrid } from '@/components/MenuGrid'
+import { PairingsSection } from '@/components/PairingsSection'
+import { LocationsSection } from '@/components/LocationsSection'
+import { FloatingTrayBar, OrderTray } from '@/components/OrderTray'
+
+const FoodViewer3D = lazy(() =>
+  import('@/components/FoodViewer3D').then((mod) => ({ default: mod.FoodViewer3D }))
+)
+const AdminPanel = lazy(() =>
+  import('@/components/AdminPanel').then((mod) => ({ default: mod.AdminPanel }))
+)
+
+function Footer() {
+  const { t, language, trayCount } = useStore()
+  return (
+    <footer
+      className={`border-t border-border bg-tawa text-cotton ${
+        trayCount > 0 ? 'pb-20 sm:pb-16' : ''
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs sm:flex-row sm:items-center sm:px-6">
+        <div className={`font-bold tracking-wide text-cotton ${language === 'te' ? 'telugu-text' : ''}`}>
+          {t.footerRights}
+        </div>
+        <div className="flex flex-wrap items-center gap-5 text-cotton/75">
+          <span className={language === 'te' ? 'telugu-text' : ''}>{t.footerHours}</span>
+          <a
+            href={`tel:${PRIMARY_PHONE.replace(/\s+/g, '')}`}
+            className="font-mono font-semibold text-brass hover:underline"
+          >
+            {t.footerPhone}
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <StoreProvider>
+        <div className="flex min-h-dvh flex-col bg-background text-foreground">
+          <Header />
+          <main className="flex-1">
+            <Hero3D />
+            <MenuGrid />
+            <PairingsSection />
+            <LocationsSection />
+          </main>
+          <Footer />
+          <FloatingTrayBar />
+          <Suspense fallback={null}>
+            <FoodViewer3D />
+          </Suspense>
+          <OrderTray />
+          <Suspense fallback={null}>
+            <AdminPanel />
+          </Suspense>
+        </div>
+      </StoreProvider>
+    </MotionConfig>
+  )
+}

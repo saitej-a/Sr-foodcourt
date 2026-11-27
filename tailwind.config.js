@@ -1,28 +1,79 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: ['class'],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        cotton: '#F6F1E7',
-        dal: '#EDE4D3',
-        iron: '#141210',
-        ochre: '#C87D20',
-        terracotta: '#A83820',
-        leaf: '#24442E',
-        brass: '#D4A843',
-        ink: '#2A241C',
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        popover: {
+          DEFAULT: 'hsl(var(--popover))',
+          foreground: 'hsl(var(--popover-foreground))',
+        },
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
+        },
+        brass: {
+          DEFAULT: '#C8831A',
+          soft: '#F5E6C8',
+          deep: '#9B600B',
+        },
+        terracotta: {
+          DEFAULT: '#B93B21',
+          soft: '#FAE5E0',
+          deep: '#8F2914',
+        },
+        leaf: {
+          DEFAULT: '#2D5A36',
+          soft: '#E4EFE6',
+        },
+        tawa: '#191613',
+        cotton: '#FAF6EE',
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        telugu: ['"Noto Sans Telugu"', '"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Noto Sans Telugu"', 'system-ui', 'sans-serif'],
+        sans: ['"Public Sans"', '"Noto Sans Telugu"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        telugu: ['"Noto Sans Telugu"', '"Public Sans"', 'sans-serif'],
       },
-      letterSpacing: {
-        tightest: '-0.025em',
+      transitionTimingFunction: {
+        'ease-out-expo': 'var(--ease-out)',
+        'ease-drawer': 'var(--ease-drawer)',
       },
     },
   },
-  plugins: [],
+  plugins: [require('tailwindcss-animate')],
 }

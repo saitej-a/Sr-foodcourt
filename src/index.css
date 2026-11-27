@@ -3,115 +3,99 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: 40 46% 96%;         /* #FAF6EE Warm Cotton */
+    --foreground: 30 14% 9%;          /* #191613 Cast-Iron Tawa */
+    --card: 40 52% 98%;               /* #FDFBF6 Crisp Linen Card */
+    --card-foreground: 30 14% 9%;
+    --popover: 40 52% 98%;
+    --popover-foreground: 30 14% 9%;
+    --primary: 30 14% 9%;             /* #191613 Cast-Iron Primary */
+    --primary-foreground: 40 46% 96%; /* #FAF6EE */
+    --secondary: 38 30% 91%;          /* #EFE7D8 Warm Stone */
+    --secondary-foreground: 30 14% 12%;
+    --muted: 38 28% 92%;              /* #F1EAE0 */
+    --muted-foreground: 30 12% 36%;   /* #675C51 >= 5.5:1 on #FAF6EE */
+    --accent: 36 77% 44%;             /* #C8831A Brass Gold */
+    --accent-foreground: 40 46% 98%;
+    --destructive: 10 70% 43%;        /* #B93B21 Guntur Terracotta */
+    --destructive-foreground: 40 46% 98%;
+    --border: 36 22% 84%;             /* #DFD6C7 */
+    --input: 36 20% 78%;              /* #D2C7B5 */
+    --ring: 10 70% 43%;               /* Terracotta Focus Ring */
+    --radius: 0.5rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  * {
+    @apply border-border;
+  }
+
   html {
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
   }
 
   body {
-    @apply bg-cotton font-sans text-iron;
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: #c87d20;
-    color: #f6f1e7;
+    background-color: #C8831A;
+    color: #191613;
   }
 
-  input,
-  select,
-  button,
-  textarea {
-    font: inherit;
+  /* Prevent iOS auto-zoom on form focus */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 }
 
-@layer utilities {
-  .hair {
-    border: 1px solid rgba(20, 18, 16, 0.15);
-  }
-  .hair-t {
-    border-top: 1px solid rgba(20, 18, 16, 0.15);
-  }
-  .hair-b {
-    border-bottom: 1px solid rgba(20, 18, 16, 0.15);
-  }
-  .hair-l {
-    border-left: 1px solid rgba(20, 18, 16, 0.15);
-  }
-  .hair-r {
-    border-right: 1px solid rgba(20, 18, 16, 0.15);
-  }
-  .hair-dark {
-    border: 1px solid rgba(246, 241, 231, 0.18);
-  }
-  .hair-dark-b {
-    border-bottom: 1px solid rgba(246, 241, 231, 0.18);
-  }
-  .track {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 10px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+.telugu-text {
+  font-family: 'Noto Sans Telugu', 'Public Sans', sans-serif;
 }
 
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.heading-balance {
+  text-wrap: balance;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 34s linear infinite;
+.copy-pretty {
+  text-wrap: pretty;
+}
+
+.tap-target {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Subtle custom scrollbar matching the warm morning palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1EAE0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7BA9E;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9B8D73;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.rise {
-  animation: rise 0.5s ease-out both;
-}
-
-@keyframes tint {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.tint {
-  animation: tint 0.45s ease-out both;
 }
