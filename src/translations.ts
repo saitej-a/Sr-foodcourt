@@ -12,7 +12,7 @@ export const TRANSLATIONS = {
     trayButton: 'Tray',
     langSwitchLabel: 'తెలుగు',
     heroStatusOpen: 'Open Daily · 6:00 AM – 2:00 PM',
-    heroTitle: 'Stone-ground South Indian breakfast, hot off the tawa.',
+    heroTitle: 'Fresh & best in quality tiffins in RAJARAMPALLI',
     heroSubtitle:
       'From a seasoned cast-iron griddle on State Highway 7 in Velgatoor — crisp dosas, pillow-soft idli, golden medu vada, and green moong pesarattu made fresh from 6:00 AM.',
     heroLocation: 'SH 7, Velgatoor, Telangana 505416',
@@ -139,7 +139,7 @@ export const TRANSLATIONS = {
     trayButton: 'ట్రే',
     langSwitchLabel: 'EN',
     heroStatusOpen: 'ప్రతిరోజూ · ఉదయం 6:00 – మధ్యాహ్నం 2:00',
-    heroTitle: 'తాజా దక్షిణ భారత ఉదయపు అల్పాహారం, తవా నుండి వేడివేడిగా.',
+    heroTitle: 'రాజారాంపల్లిలో తాజా & అత్యుత్తమ నాణ్యత గల టిఫిన్లు',
     heroSubtitle:
       'వెల్గటూర్ SH 7 హైవే వద్ద రుచికరమైన దోశలు, మృదువైన ఇడ్లీలు, క్రిస్పీ వడలు మరియు పెసరట్టు ఉదయం 6:00 నుండి తాజాగా తయారు చేయబడతాయి.',
     heroLocation: 'SH 7, వెల్గటూర్, తెలంగాణ 505416',
