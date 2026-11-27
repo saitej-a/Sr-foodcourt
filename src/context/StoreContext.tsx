@@ -14,7 +14,7 @@ import type {
 
 const STORAGE_KEYS = {
   menu: 'sr_food_court_menu_v3',
-  locations: 'sr_food_court_locations_v1',
+  locations: 'sr_food_court_locations_v2',
   tray: 'sr_food_court_tray_v1',
   language: 'sr_food_court_lang_v1',
   pairings: 'sr_food_court_pairings_v1',
@@ -233,18 +233,18 @@ export const DEFAULT_LOCATIONS: LocationBranch[] = [
     highlightsTe: ['డైన్-ఇన్ & పార్సిల్', 'ఉచిత పార్కింగ్', 'ఉదయం తాజా పిండి'],
   },
   {
-    id: 'karimnagar-bypass',
-    nameEn: 'Karimnagar Highway Stop',
-    nameTe: 'కరీంనగర్ హైవే స్టాప్',
-    addressEn: 'Velgatoor – Karimnagar Road, Telangana',
-    addressTe: 'వెల్గటూర్ – కరీంనగర్ రోడ్, తెలంగాణ',
-    timingsEn: '6:00 AM – 1:30 PM (Daily)',
-    timingsTe: 'ఉదయం 6:00 – మధ్యాహ్నం 1:30 (ప్రతిరోజూ)',
+    id: 'sr-food-court-2',
+    nameEn: 'S R Food Court 2',
+    nameTe: 'ఎస్ ఆర్ ఫుడ్ కోర్ట్ 2',
+    addressEn: 'SH 7, Rajarampalli, Velgatoor, Telangana 505416',
+    addressTe: 'SH 7, రాజారాంపల్లి, వెల్గటూర్, తెలంగాణ 505416',
+    timingsEn: '6:00 AM – 2:00 PM (Daily)',
+    timingsTe: 'ఉదయం 6:00 – మధ్యాహ్నం 2:00 (ప్రతిరోజూ)',
     phone: '+91 99499 10017',
-    mapsUrl: 'https://maps.google.com/?q=Velgatoor+Telangana+505416',
-    active: false,
-    highlightsEn: ['Morning Commuter Stop', 'Takeout & Table Service'],
-    highlightsTe: ['ఉదయపు ప్రయాణికుల స్టాప్', 'పార్సిల్ సౌకర్యం'],
+    mapsUrl: 'https://maps.app.goo.gl/mPUkiybtyKqiMFms9',
+    active: true,
+    highlightsEn: ['Dine-in & Quick Parcel', 'Rajarampalli · SH 7', 'Morning Fresh Batter'],
+    highlightsTe: ['డైన్-ఇన్ & పార్సిల్', 'రాజారాంపల్లి · SH 7', 'ఉదయం తాజా పిండి'],
   },
 ]
 
