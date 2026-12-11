@@ -120,7 +120,7 @@ function MenuCard({ item }: { item: MenuItem }) {
             onClick={() => {
               if (halfAllowed) setSelectedPlate('half')
             }}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${!halfAllowed
+            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 ${selectedPlate === 'half' && halfAllowed ? 'focus-visible:ring-brass-soft' : 'focus-visible:ring-ring'} ${!halfAllowed
               ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
               : selectedPlate === 'half'
                 ? 'border-tawa bg-tawa text-cotton'
@@ -148,7 +148,7 @@ function MenuCard({ item }: { item: MenuItem }) {
             role="radio"
             aria-checked={selectedPlate === 'full'}
             onClick={() => setSelectedPlate('full')}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedPlate === 'full'
+            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 ${selectedPlate === 'full' ? 'focus-visible:ring-brass-soft' : 'focus-visible:ring-ring'} ${selectedPlate === 'full'
               ? 'border-tawa bg-tawa text-cotton'
               : 'border-border bg-background text-foreground hover:border-tawa/50'
               }`}
@@ -284,7 +284,7 @@ export function MenuGrid() {
               type="button"
               onClick={() => setCategoryFilter(cat.key)}
               aria-pressed={categoryFilter === cat.key}
-              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${categoryFilter === cat.key
+              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 ${categoryFilter === cat.key ? 'focus-visible:ring-brass-soft' : 'focus-visible:ring-ring'} ${categoryFilter === cat.key
                 ? 'border-tawa bg-tawa text-cotton'
                 : 'border-border bg-card text-foreground/80 hover:border-tawa/50 hover:text-foreground'
                 } ${language === 'te' ? 'telugu-text' : ''}`}

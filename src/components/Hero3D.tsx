@@ -181,7 +181,7 @@ export function Hero3D() {
                       setPreset(key)
                       setResetSignal((n) => n + 1)
                     }}
-                    className={`tap-target rounded-md px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-2.5 sm:py-1.5 sm:text-xs ${preset === key
+                    className={`tap-target rounded-md px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 ${preset === key ? 'focus-visible:ring-brass-soft' : 'focus-visible:ring-ring'} sm:px-2.5 sm:py-1.5 sm:text-xs ${preset === key
                       ? 'bg-tawa text-cotton'
                       : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
                       } ${language === 'te' ? 'telugu-text' : ''}`}
