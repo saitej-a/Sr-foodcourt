@@ -271,9 +271,28 @@ for (const file of sourceFiles()) {
   }
 }
 
+// Hiding the browser outline is only allowed when the element draws its own
+// indicator, otherwise tabbing to it leaves no trace (WCAG 2.2 AA 2.4.7).
+const HAS_RING = /(?<![:\w-])focus-visible:ring-(?!offset-)/
+const HAS_OUTLINE = /(?<![:\w-])focus-visible:outline-(?!none)/
+const invisible = []
+for (const file of sourceFiles()) {
+  const text = read(file)
+  for (const node of elements(text)) {
+    if (!/(?<![:\w-])focus-visible:outline-none/.test(node.className)) continue
+    if (HAS_RING.test(node.className) || HAS_OUTLINE.test(node.className)) continue
+    invisible.push(`${file}:${lineAt(text, node.start)}`)
+  }
+}
+
 if (unresolved.length) {
   console.error('Could not resolve a ring colour:')
   unresolved.forEach((u) => console.error(`  ${u}`))
+  process.exit(1)
+}
+if (invisible.length) {
+  console.error('These remove the focus outline without drawing an indicator:')
+  invisible.forEach((w) => console.error(`  ${w}`))
   process.exit(1)
 }
 if (!findings.length) {
