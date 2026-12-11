@@ -16,7 +16,7 @@ const buttonVariants = cva(
         outline:
           'border border-input bg-card text-foreground hover:border-tawa hover:bg-secondary/60',
         ghost: 'hover:bg-secondary text-foreground/80 hover:text-foreground',
-        destructive: 'bg-terracotta text-cotton hover:bg-terracotta-deep',
+        destructive: 'bg-red-700 text-cotton hover:bg-red-800',
       },
       size: {
         default: 'h-10 px-4 py-2',

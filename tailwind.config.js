@@ -47,17 +47,17 @@ export default {
           deep: '#1E40AF',
         },
         terracotta: {
-          DEFAULT: '#B93B21',
-          soft: '#FAE5E0',
-          deep: '#8F2914',
+          DEFAULT: '#1D4ED8',
+          soft: '#DBEAFE',
+          deep: '#1E40AF',
         },
         leaf: {
           DEFAULT: '#2D5A36',
           soft: '#E4EFE6',
         },
         ferrari: {
-          DEFAULT: '#FF2800',
-          deep: '#D40000',
+          DEFAULT: '#1D4ED8',
+          deep: '#1E40AF',
         },
         tawa: '#191613',
         cotton: '#FAF6EE',

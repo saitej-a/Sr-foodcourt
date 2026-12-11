@@ -17,7 +17,7 @@ function useDisposable<T extends { dispose: () => void }>(factory: () => T) {
 
 const IVORY = '#F7F1E3'
 const CHARCOAL = '#1E1915'
-const BRASS = '#C8831A'
+const BRASS = '#2563EB'
 const STEEL = '#D9D3C6'
 
 function useTruckMaterials() {
@@ -144,7 +144,7 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
       bg: '#191613',
       fg: '#FBF6EA',
       accent: BRASS,
-      subtitleColor: '#E8B458',
+      subtitleColor: '#93C5FD',
       width: 1024,
       height: 218,
       titleSize: 76,
@@ -158,7 +158,7 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
       bg: '#191613',
       fg: '#FBF6EA',
       accent: BRASS,
-      subtitleColor: '#E8B458',
+      subtitleColor: '#93C5FD',
       width: 512,
       height: 256,
       titleSize: 120,
@@ -171,8 +171,8 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
       subtitle: 'TIFFIN TRUCK · SH 7',
       bg: '#1D1915',
       fg: '#FFEFC9',
-      accent: '#E8A93A',
-      subtitleColor: '#F0C575',
+      accent: '#3B82F6',
+      subtitleColor: '#BFDBFE',
       width: 1024,
       height: 192,
       titleSize: 74,

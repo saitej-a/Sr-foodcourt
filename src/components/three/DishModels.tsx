@@ -85,7 +85,7 @@ export function DishThali() {
       </mesh>
       <mesh position={[0, 0.135, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.345, 0.012, 8, 96]} />
-        <meshStandardMaterial color="#C8831A" roughness={0.28} metalness={0.92} />
+        <meshStandardMaterial color="#CFC8B9" roughness={0.28} metalness={0.92} />
       </mesh>
       <mesh
         geometry={leafGeometry}

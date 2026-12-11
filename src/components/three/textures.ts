@@ -61,8 +61,8 @@ export function createSignTexture({
   subtitle,
   bg,
   fg,
-  accent = '#C8831A',
-  subtitleColor = '#E8B458',
+  accent = '#1D4ED8',
+  subtitleColor = '#93C5FD',
   width = 1024,
   height = 256,
   titleSize = 68,
@@ -128,13 +128,13 @@ export function createSignTexture({
   return toTexture(canvas)
 }
 
-/** Awning canvas: woven cotton with terracotta and cream bands. */
+/** Awning canvas: woven cotton with deep blue and cream bands. */
 export function createStripeTexture(bands = 8) {
   const { canvas, ctx } = makeCanvas(512, 512)
   if (!ctx) return new THREE.CanvasTexture(canvas)
   const bandHeight = 512 / bands
   for (let i = 0; i < bands; i += 1) {
-    ctx.fillStyle = i % 2 === 0 ? '#8F4230' : '#EFE3CE'
+    ctx.fillStyle = i % 2 === 0 ? '#1E40AF' : '#EFE3CE'
     ctx.fillRect(0, i * bandHeight, 512, bandHeight)
   }
   // shade toward the hem so the cloth reads as hanging in light

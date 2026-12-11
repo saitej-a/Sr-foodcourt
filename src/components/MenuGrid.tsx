@@ -9,13 +9,13 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 
 const PRESET_SWATCH: Record<FoodModelPreset, string> = {
-  idli: '#D9C8A9',
-  vada: '#C8721D',
-  bonda: '#B8601A',
-  pesarattu: '#6F8C3D',
-  dosa: '#D98B26',
-  puri: '#E09D3B',
-  uthappa: '#CE8132',
+  idli: '#BFDBFE',
+  vada: '#60A5FA',
+  bonda: '#3B82F6',
+  pesarattu: '#2563EB',
+  dosa: '#1D4ED8',
+  puri: '#1E40AF',
+  uthappa: '#1E3A8A',
 }
 
 function MenuCard({ item }: { item: MenuItem }) {
