@@ -31,7 +31,7 @@ function Footer() {
           <span className={language === 'te' ? 'telugu-text' : ''}>{t.footerHours}</span>
           <a
             href={`tel:${PRIMARY_PHONE.replace(/\s+/g, '')}`}
-            className="font-mono font-semibold text-brass hover:underline"
+            className="font-mono font-semibold text-brass-soft hover:underline"
           >
             {t.footerPhone}
           </a>

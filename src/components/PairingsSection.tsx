@@ -10,7 +10,7 @@ export function PairingsSection() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-3 lg:col-span-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brass">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brass-soft">
               {t.pairingsEyebrow}
             </span>
             <h2
@@ -29,7 +29,7 @@ export function PairingsSection() {
             </p>
 
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
-              <span className="font-mono text-xs text-brass">
+              <span className="font-mono text-xs text-brass-soft">
                 {selectedPairings.length} / {ACCOMPANIMENTS.length}{' '}
                 <span className={language === 'te' ? 'telugu-text font-sans' : ''}>
                   {t.pairingsSelectedCount}
@@ -81,7 +81,7 @@ export function PairingsSection() {
                         aria-hidden="true"
                         className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border transition-colors ${
                           isSelected
-                            ? 'border-brass bg-brass text-tawa'
+                            ? 'border-brass bg-brass text-cotton'
                             : 'border-white/25 text-transparent'
                         }`}
                       >

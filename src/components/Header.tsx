@@ -121,7 +121,7 @@ export function Header() {
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span className={`hidden sm:inline ${language === 'te' ? 'telugu-text' : ''}`}>{t.trayButton}</span>
             {trayCount > 0 && (
-              <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded bg-brass px-1.5 font-mono text-[11px] font-bold tabular-nums text-tawa">
+              <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded bg-brass px-1.5 font-mono text-[11px] font-bold tabular-nums text-cotton">
                 {trayCount}
               </span>
             )}

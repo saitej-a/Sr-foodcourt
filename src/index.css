@@ -27,13 +27,13 @@
     --secondary-foreground: 30 14% 12%;
     --muted: 38 28% 92%;              /* #F1EAE0 */
     --muted-foreground: 30 12% 36%;   /* #675C51 >= 5.5:1 on #FAF6EE */
-    --accent: 36 77% 44%;             /* #C8831A Brass Gold */
+    --accent: 224 76% 48%;            /* #1D4ED8 Blue */
     --accent-foreground: 40 46% 98%;
     --destructive: 10 70% 43%;        /* #B93B21 Guntur Terracotta */
     --destructive-foreground: 40 46% 98%;
     --border: 36 22% 84%;             /* #DFD6C7 */
     --input: 36 20% 78%;              /* #D2C7B5 */
-    --ring: 10 70% 43%;               /* Terracotta Focus Ring */
+    --ring: 224 76% 48%;              /* Blue Focus Ring */
     --radius: 0.5rem;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -55,8 +55,8 @@
   }
 
   ::selection {
-    background-color: #C8831A;
-    color: #191613;
+    background-color: #1D4ED8;
+    color: #FAF6EE;
   }
 
   /* Prevent iOS auto-zoom on form focus */

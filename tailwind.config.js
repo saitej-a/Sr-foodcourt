@@ -42,9 +42,9 @@ export default {
           foreground: 'hsl(var(--card-foreground))',
         },
         brass: {
-          DEFAULT: '#C8831A',
-          soft: '#F5E6C8',
-          deep: '#9B600B',
+          DEFAULT: '#1D4ED8',
+          soft: '#DBEAFE',
+          deep: '#1E40AF',
         },
         terracotta: {
           DEFAULT: '#B93B21',

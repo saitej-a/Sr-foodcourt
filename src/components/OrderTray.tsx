@@ -353,7 +353,7 @@ export function FloatingTrayBar() {
     >
       <div className="pointer-events-auto flex w-full max-w-md items-center justify-between gap-4 rounded-xl border border-brass/50 bg-tawa px-4 py-3 text-cotton shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-md bg-brass text-tawa">
+          <div className="flex size-9 items-center justify-center rounded-md bg-brass text-cotton">
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
