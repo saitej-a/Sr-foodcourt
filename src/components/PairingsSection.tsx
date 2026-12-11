@@ -62,7 +62,7 @@ export function PairingsSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => togglePairing(item.id)}
-                  className={`tap-target flex flex-col justify-between rounded-lg border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
+                  className={`tap-target flex flex-col justify-between rounded-lg border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-soft ${
                     isSelected
                       ? 'border-brass bg-[#26211B] text-cotton'
                       : 'border-white/15 bg-white/[0.03] text-cotton/90 hover:border-white/35 hover:bg-white/[0.06]'

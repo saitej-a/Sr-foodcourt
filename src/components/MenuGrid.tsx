@@ -173,7 +173,7 @@ function MenuCard({ item }: { item: MenuItem }) {
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, -1)}
               aria-label={`Remove one ${primaryName}`}
-              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-soft sm:size-8"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -184,7 +184,7 @@ function MenuCard({ item }: { item: MenuItem }) {
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, 1)}
               aria-label={`Add one more ${primaryName}`}
-              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-soft sm:size-8"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
