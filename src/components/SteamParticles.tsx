@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
@@ -11,6 +11,28 @@ interface SteamParticlesProps {
   size?: number
 }
 
+/** Soft radial falloff used as the vapor sprite. */
+function useSteamTexture() {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 128
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return new THREE.CanvasTexture(canvas)
+    const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 62)
+    grad.addColorStop(0, 'rgba(255,255,255,0.95)')
+    grad.addColorStop(0.45, 'rgba(255,255,255,0.35)')
+    grad.addColorStop(1, 'rgba(255,255,255,0)')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, 128, 128)
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    return tex
+  }, [])
+  useEffect(() => () => texture.dispose(), [texture])
+  return texture
+}
+
 export function SteamParticles({
   origin = [0, 0, 0],
   count = 24,
@@ -20,6 +42,7 @@ export function SteamParticles({
   size = 0.06,
 }: SteamParticlesProps) {
   const meshRef = useRef<THREE.InstancedMesh>(null)
+  const texture = useSteamTexture()
   const dummy = useMemo(() => new THREE.Object3D(), [])
 
   const seeds = useMemo(() => {
@@ -30,10 +53,11 @@ export function SteamParticles({
       driftFreq: 1.2 + Math.random() * 1.4,
       driftAmp: 0.035 + Math.random() * 0.045,
       scaleBase: 0.65 + Math.random() * 0.6,
+      spin: Math.random() * Math.PI * 2,
     }))
   }, [count, spread])
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera }) => {
     const mesh = meshRef.current
     if (!mesh) return
     const t = clock.getElapsedTime()
@@ -50,9 +74,11 @@ export function SteamParticles({
         Math.cos(t * s.driftFreq + i * 0.7) * s.driftAmp * (0.4 + progress)
 
       const envelope = Math.sin(progress * Math.PI)
-      const scale = size * s.scaleBase * envelope * (0.7 + progress * 0.85)
+      const scale = size * s.scaleBase * envelope * (0.8 + progress * 1.3)
 
       dummy.position.set(x, y, z)
+      dummy.lookAt(camera.position)
+      dummy.rotateZ(s.spin)
       dummy.scale.setScalar(Math.max(0.001, scale))
       dummy.updateMatrix()
       mesh.setMatrixAt(i, dummy.matrix)
@@ -62,13 +88,15 @@ export function SteamParticles({
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, count]} frustumCulled={false}>
-      <sphereGeometry args={[1, 10, 10]} />
-      <meshStandardMaterial
-        color="#FFFFFF"
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial
+        map={texture}
+        color="#FFF7EC"
         transparent
-        opacity={0.35}
+        opacity={0.42}
         depthWrite={false}
-        roughness={1}
+        toneMapped={false}
+        side={THREE.DoubleSide}
       />
     </instancedMesh>
   )

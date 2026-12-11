@@ -10,13 +10,13 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-tawa text-cotton shadow-sm hover:bg-[#2C2620]',
         terracotta: 'bg-terracotta text-cotton shadow-sm hover:bg-terracotta-deep',
-        brass: 'bg-brass text-tawa shadow-sm hover:bg-[#D99226]',
+        brass: 'bg-brass text-cotton shadow-sm hover:bg-[#1E40AF]',
         secondary: 'bg-secondary text-secondary-foreground border border-border hover:bg-[#E7DEC9]',
         leaf: 'bg-leaf text-cotton shadow-sm hover:bg-[#23482B]',
         outline:
           'border border-input bg-card text-foreground hover:border-tawa hover:bg-secondary/60',
         ghost: 'hover:bg-secondary text-foreground/80 hover:text-foreground',
-        destructive: 'bg-terracotta text-cotton hover:bg-terracotta-deep',
+        destructive: 'bg-red-700 text-cotton hover:bg-red-800',
       },
       size: {
         default: 'h-10 px-4 py-2',

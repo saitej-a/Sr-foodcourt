@@ -1,12 +1,12 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, OrbitControls } from '@react-three/drei'
+import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { useReducedMotion } from 'framer-motion'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { Move3d, ShoppingBag } from 'lucide-react'
 import { ACCOMPANIMENTS, useStore } from '@/context/StoreContext'
-import type { FoodModelPreset, PlateType } from '@/types'
+import type { PlateType } from '@/types'
 import {
   Dialog,
   DialogContent,
@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { DishGeometry, DishThali, Katori } from '@/components/three/DishModels'
 import { SteamParticles } from './SteamParticles'
 import { isWebGLAvailable, WebGLErrorBoundary } from './WebGLErrorBoundary'
 
@@ -25,308 +26,9 @@ const VIEWER_ANGLES: Record<
   ViewerAngle,
   { pos: [number, number, number]; target: [number, number, number] }
 > = {
-  threeQuarter: { pos: [1.9, 1.65, 2.25], target: [0, 0, 0] },
-  overhead: { pos: [0.05, 3.1, 0.45], target: [0, 0, 0] },
-  close: { pos: [1.15, 0.95, 1.35], target: [-0.15, 0.02, 0] },
-}
-
-function BrassBananaLeafThali() {
-  const plateGeo = useMemo(() => {
-    const pts = [
-      new THREE.Vector2(0, 0),
-      new THREE.Vector2(1.22, 0),
-      new THREE.Vector2(1.38, 0.14),
-      new THREE.Vector2(1.44, 0.16),
-      new THREE.Vector2(1.41, 0.12),
-      new THREE.Vector2(1.24, 0.03),
-      new THREE.Vector2(0, 0.03),
-    ]
-    return new THREE.LatheGeometry(pts, 48)
-  }, [])
-
-  return (
-    <group position={[0, -0.22, 0]}>
-      {/* Brass-Rimmed Stainless Thali */}
-      <mesh geometry={plateGeo} castShadow receiveShadow>
-        <meshStandardMaterial color="#D5A64A" roughness={0.28} metalness={0.82} />
-      </mesh>
-
-      {/* Fresh Banana Leaf Liner */}
-      <mesh position={[-0.03, 0.045, 0.02]} rotation={[-Math.PI / 2, 0, 0.15]} receiveShadow>
-        <circleGeometry args={[1.15, 48]} />
-        <meshStandardMaterial color="#2E5D36" roughness={0.72} metalness={0.04} />
-      </mesh>
-      {/* Leaf Midrib Vein */}
-      <mesh position={[-0.03, 0.052, 0.02]} rotation={[0, -0.15, 0]}>
-        <boxGeometry args={[2.22, 0.01, 0.024]} />
-        <meshStandardMaterial color="#508C56" roughness={0.65} />
-      </mesh>
-
-      {/* Katori Cup 1 — Fresh Coconut Chutney with Mustard & Curry Leaf Tempering */}
-      <group position={[0.74, 0.12, -0.45]}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.24, 0.19, 0.16, 24]} />
-          <meshStandardMaterial color="#E2DDD2" roughness={0.24} metalness={0.85} />
-        </mesh>
-        <mesh position={[0, 0.065, 0]}>
-          <cylinderGeometry args={[0.21, 0.21, 0.04, 24]} />
-          <meshStandardMaterial
-            color="#FFFDF7"
-            emissive="#FAF4E4"
-            emissiveIntensity={0.14}
-            roughness={0.65}
-          />
-        </mesh>
-        <mesh position={[0.04, 0.088, -0.02]}>
-          <sphereGeometry args={[0.018, 8, 8]} />
-          <meshStandardMaterial color="#1F1B16" roughness={0.8} />
-        </mesh>
-        <mesh position={[-0.05, 0.088, 0.04]}>
-          <boxGeometry args={[0.04, 0.008, 0.022]} />
-          <meshStandardMaterial color="#3A6E3D" roughness={0.75} />
-        </mesh>
-      </group>
-
-      {/* Katori Cup 2 — Hot Drumstick Sambar / Allam Pachadi */}
-      <group position={[0.76, 0.12, 0.34]}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.24, 0.19, 0.16, 24]} />
-          <meshStandardMaterial color="#E2DDD2" roughness={0.24} metalness={0.85} />
-        </mesh>
-        <mesh position={[0, 0.065, 0]}>
-          <cylinderGeometry args={[0.21, 0.21, 0.04, 24]} />
-          <meshStandardMaterial
-            color="#CA5222"
-            emissive="#8F2E12"
-            emissiveIntensity={0.12}
-            roughness={0.42}
-            metalness={0.05}
-          />
-        </mesh>
-      </group>
-    </group>
-  )
-}
-
-function DishGeometry({ preset, plate }: { preset: FoodModelPreset; plate: PlateType }) {
-  const isFull = plate === 'full'
-
-  switch (preset) {
-    case 'idli': {
-      const coords: [number, number, number][] = isFull
-        ? [
-          [-0.45, -0.05, -0.28],
-          [-0.45, -0.05, 0.28],
-          [0.08, -0.05, -0.25],
-          [0.08, -0.05, 0.28],
-        ]
-        : [
-          [-0.3, -0.05, -0.15],
-          [0.14, -0.05, 0.18],
-        ]
-      return (
-        <group>
-          {coords.map((pos, i) => (
-            <group key={i} position={pos}>
-              {/* Steamed Soft Ivory Idli */}
-              <mesh scale={[1, 0.56, 1]} castShadow receiveShadow>
-                <sphereGeometry args={[0.27, 24, 18]} />
-                <meshStandardMaterial color="#F9F4E8" roughness={0.86} />
-              </mesh>
-              {/* Guntur Karampodi & Melted Ghee Cap */}
-              <mesh position={[0, 0.132, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                <circleGeometry args={[0.095, 16]} />
-                <meshStandardMaterial color="#B1371E" roughness={0.68} />
-              </mesh>
-            </group>
-          ))}
-        </group>
-      )
-    }
-
-    case 'vada': {
-      const coords: [number, number, number][] = isFull
-        ? [
-          [-0.46, -0.08, -0.28],
-          [-0.42, -0.08, 0.3],
-          [0.08, -0.08, -0.26],
-          [0.1, -0.08, 0.32],
-        ]
-        : [
-          [-0.32, -0.08, -0.12],
-          [0.12, -0.08, 0.18],
-        ]
-      return (
-        <group>
-          {coords.map((pos, i) => (
-            <group
-              key={i}
-              position={pos}
-              rotation={[Math.PI / 2 - 0.12 * (i % 2), 0, i * 0.6]}
-            >
-              <mesh castShadow receiveShadow>
-                <torusGeometry args={[0.2, 0.095, 16, 28]} />
-                <meshStandardMaterial color="#C8721D" roughness={0.54} metalness={0.04} />
-              </mesh>
-              {/* Crushed Pepper & Curry Leaf Flecks */}
-              <mesh position={[0.19, 0.02, 0.08]}>
-                <sphereGeometry args={[0.016, 8, 8]} />
-                <meshStandardMaterial color="#231D18" roughness={0.8} />
-              </mesh>
-              <mesh position={[-0.17, -0.05, 0.08]}>
-                <boxGeometry args={[0.03, 0.015, 0.02]} />
-                <meshStandardMaterial color="#3B6B38" roughness={0.75} />
-              </mesh>
-            </group>
-          ))}
-        </group>
-      )
-    }
-
-    case 'bonda': {
-      const coords: [number, number, number][] = isFull
-        ? [
-          [-0.46, -0.02, -0.24],
-          [-0.44, -0.02, 0.28],
-          [-0.04, -0.02, 0.02],
-          [0.18, -0.02, -0.34],
-          [0.18, -0.02, 0.36],
-        ]
-        : [
-          [-0.38, -0.02, -0.16],
-          [-0.24, -0.02, 0.26],
-          [0.1, -0.02, 0.04],
-        ]
-      return (
-        <group>
-          {coords.map((pos, i) => (
-            <mesh key={i} position={pos} scale={[1.05, 0.92, 1]} castShadow receiveShadow>
-              <sphereGeometry args={[0.19, 20, 16]} />
-              <meshStandardMaterial color="#B8601A" roughness={0.56} metalness={0.04} />
-            </mesh>
-          ))}
-        </group>
-      )
-    }
-
-    case 'pesarattu': {
-      const count = isFull ? 2 : 1
-      return (
-        <group>
-          {Array.from({ length: count }).map((_, i) => (
-            <group
-              key={i}
-              position={[-0.22 + i * 0.15, -0.12 + i * 0.08, -0.1 + i * 0.24]}
-              rotation={[0, -0.35 + i * 0.25, 0]}
-            >
-              <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[0.16, 0.2, 1.08, 22, 1, false, 0, Math.PI]} />
-                <meshStandardMaterial
-                  color="#6F8C3D"
-                  roughness={0.52}
-                  metalness={0.05}
-                  side={THREE.DoubleSide}
-                />
-              </mesh>
-              <mesh position={[0, 0.01, 0.12]} rotation={[0, 0, Math.PI / 2]}>
-                <boxGeometry args={[0.04, 1.05, 0.16]} />
-                <meshStandardMaterial color="#9E4B3E" roughness={0.65} />
-              </mesh>
-            </group>
-          ))}
-        </group>
-      )
-    }
-
-    case 'dosa': {
-      const cones: { pos: [number, number, number]; rot: [number, number, number]; len: number }[] =
-        isFull
-          ? [
-            { pos: [-0.24, 0.06, -0.14], rot: [0.18, 0.3, Math.PI / 2.25], len: 1.25 },
-            { pos: [-0.14, 0.16, 0.22], rot: [-0.12, -0.25, Math.PI / 2.35], len: 1.12 },
-          ]
-          : [{ pos: [-0.2, 0.08, 0.04], rot: [0.12, 0.25, Math.PI / 2.25], len: 1.15 }]
-      return (
-        <group>
-          {cones.map((c, i) => (
-            <mesh key={i} position={c.pos} rotation={c.rot} castShadow receiveShadow>
-              <coneGeometry args={[0.24, c.len, 28, 1, true]} />
-              <meshStandardMaterial
-                color="#D98B26"
-                roughness={0.34}
-                metalness={0.08}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-          ))}
-        </group>
-      )
-    }
-
-    case 'puri': {
-      const coords: [number, number, number][] = isFull
-        ? [
-          [-0.42, -0.02, -0.24],
-          [-0.28, 0.04, 0.26],
-          [0.08, 0.02, -0.04],
-        ]
-        : [
-          [-0.36, -0.02, -0.12],
-          [0.02, 0.02, 0.16],
-        ]
-      return (
-        <group>
-          {coords.map((pos, i) => (
-            <mesh
-              key={i}
-              position={pos}
-              scale={[1.18, 0.62, 1.05]}
-              rotation={[0.08 * i, i * 0.7, 0]}
-              castShadow
-              receiveShadow
-            >
-              <sphereGeometry args={[0.29, 24, 18]} />
-              <meshStandardMaterial color="#E09D3B" roughness={0.52} metalness={0.04} />
-            </mesh>
-          ))}
-        </group>
-      )
-    }
-
-    case 'uthappa': {
-      const discs: [number, number, number][] = isFull
-        ? [
-          [-0.24, -0.11, -0.1],
-          [-0.14, -0.01, 0.16],
-        ]
-        : [[-0.2, -0.11, 0.04]]
-      return (
-        <group>
-          {discs.map((pos, idx) => (
-            <group key={idx} position={pos}>
-              <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[0.52, 0.54, 0.09, 32]} />
-                <meshStandardMaterial color="#CE8132" roughness={0.6} />
-              </mesh>
-              {[
-                [-0.2, 0.05, -0.15, '#8F2D3C'],
-                [0.14, 0.05, -0.18, '#4D7A34'],
-                [-0.08, 0.05, 0.2, '#8F2D3C'],
-                [0.22, 0.05, 0.12, '#8F2D3C'],
-                [0.0, 0.05, -0.02, '#4D7A34'],
-                [-0.26, 0.05, 0.08, '#4D7A34'],
-              ].map(([x, y, z, col], tIdx) => (
-                <mesh key={tIdx} position={[x as number, y as number, z as number]}>
-                  <boxGeometry args={[0.07, 0.025, 0.07]} />
-                  <meshStandardMaterial color={col as string} roughness={0.7} />
-                </mesh>
-              ))}
-            </group>
-          ))}
-        </group>
-      )
-    }
-  }
+  threeQuarter: { pos: [1.75, 1.6, 2.15], target: [-0.02, -0.02, 0] },
+  overhead: { pos: [0.02, 2.95, 0.35], target: [0, -0.05, 0] },
+  close: { pos: [1.05, 0.85, 1.25], target: [-0.12, -0.02, 0] },
 }
 
 function ViewerCameraController({
@@ -364,6 +66,38 @@ function ViewerCameraController({
   return null
 }
 
+/** Soft food-studio lighting: warm key, cool fill, area-light reflections. */
+function PlateEnvironment() {
+  return (
+    <Environment resolution={160} frames={1}>
+      <Lightformer
+        form="rect"
+        intensity={2.4}
+        color="#FFF6E6"
+        position={[3, 4.5, 3]}
+        rotation={[-0.8, 0.7, 0]}
+        scale={[6, 6, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={0.8}
+        color="#DBE8F6"
+        position={[-4, 2.5, -2]}
+        rotation={[-0.4, -1.9, 0]}
+        scale={[5, 4, 1]}
+      />
+      <Lightformer
+        form="ring"
+        intensity={1.2}
+        color="#FFE1B2"
+        position={[0, 5, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        scale={3}
+      />
+    </Environment>
+  )
+}
+
 export function FoodViewer3D() {
   const { viewerState, openViewer, closeViewer, addToTray, language, t } = useStore()
   const prefersReducedMotion = !!useReducedMotion()
@@ -388,7 +122,7 @@ export function FoodViewer3D() {
 
   return (
     <Dialog open={!!viewerState} onOpenChange={(open) => !open && closeViewer()}>
-      <DialogContent className="max-w-3xl overflow-hidden p-0">
+      <DialogContent className="max-h-[calc(100dvh-1.5rem)] max-w-3xl overflow-y-auto overscroll-contain p-0">
         <div className="grid md:grid-cols-12">
           {/* 3D Banana-Leaf Thali Viewport */}
           <div className="relative h-[290px] border-b border-border bg-[#EFE7D8] sm:h-[360px] md:col-span-7 md:border-b-0 md:border-r">
@@ -401,40 +135,58 @@ export function FoodViewer3D() {
                   shadows
                   dpr={[1, 2]}
                   camera={{ position: VIEWER_ANGLES.threeQuarter.pos, fov: 36 }}
-                  gl={{ antialias: true }}
+                  gl={{
+                    antialias: true,
+                    toneMapping: THREE.ACESFilmicToneMapping,
+                    toneMappingExposure: 1.05,
+                  }}
                 >
                   <color attach="background" args={['#EFE7D8']} />
-                  <hemisphereLight args={['#FFFDF8', '#705D49', 1.0]} />
+                  <fog attach="fog" args={['#EFE7D8', 5.5, 10]} />
+                  <PlateEnvironment />
+                  <hemisphereLight args={['#FFFDF8', '#705D49', 0.6]} />
                   <directionalLight
                     position={[3.5, 5, 3]}
-                    intensity={1.55}
+                    intensity={2.2}
                     color="#FFF2DC"
                     castShadow
-                    shadow-mapSize={[1024, 1024]}
+                    shadow-mapSize={[2048, 2048]}
+                    shadow-bias={-0.0004}
+                    shadow-normalBias={0.015}
+                    shadow-camera-near={0.5}
+                    shadow-camera-far={12}
+                    shadow-camera-left={-3}
+                    shadow-camera-right={3}
+                    shadow-camera-top={3}
+                    shadow-camera-bottom={-3}
                   />
-                  <directionalLight position={[-3, 2, -2]} intensity={0.45} color="#E6EEF6" />
+                  <directionalLight position={[-3, 2, -2]} intensity={0.55} color="#E6EEF6" />
+                  <directionalLight position={[0.5, 1.5, 4]} intensity={0.35} color="#FFE7C2" />
 
                   <Suspense fallback={null}>
                     <group position={[0, -0.05, 0]}>
-                      <BrassBananaLeafThali />
-                      <DishGeometry preset={item.modelPreset} plate={plate} />
+                      <DishThali />
+                      <Katori position={[0.8, -0.17, -0.44]} kind="coconut" />
+                      <Katori position={[0.82, -0.17, 0.42]} kind="sambar" />
+                      <DishGeometry preset={item.modelPreset} plate={effectivePlate} />
                       {!prefersReducedMotion && (
                         <SteamParticles
-                          origin={[-0.1, 0.1, 0]}
-                          count={16}
-                          spread={0.4}
-                          height={0.8}
+                          origin={[-0.12, 0.02, 0]}
+                          count={18}
+                          spread={0.45}
+                          height={0.85}
                           speed={0.45}
-                          size={0.04}
+                          size={0.038}
                         />
                       )}
                     </group>
                     <ContactShadows
-                      position={[0, -0.25, 0]}
-                      opacity={0.28}
-                      scale={4.5}
-                      blur={2}
-                      far={2}
+                      position={[0, -0.27, 0]}
+                      opacity={0.32}
+                      scale={5}
+                      blur={2.2}
+                      far={2.2}
+                      resolution={512}
                       color="#191613"
                     />
                   </Suspense>
@@ -443,15 +195,16 @@ export function FoodViewer3D() {
 
                   <OrbitControls
                     ref={controlsRef}
+                    target={VIEWER_ANGLES.threeQuarter.target}
                     enablePan={false}
                     enableDamping
                     dampingFactor={0.07}
                     autoRotate={!prefersReducedMotion}
                     autoRotateSpeed={0.9}
-                    minDistance={1.7}
+                    minDistance={1.6}
                     maxDistance={4.2}
-                    minPolarAngle={Math.PI / 8}
-                    maxPolarAngle={Math.PI / 2 - 0.12}
+                    minPolarAngle={Math.PI / 9}
+                    maxPolarAngle={Math.PI / 2 - 0.1}
                   />
                 </Canvas>
               </WebGLErrorBoundary>
