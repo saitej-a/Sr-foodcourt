@@ -168,12 +168,12 @@ function MenuCard({ item }: { item: MenuItem }) {
 
       <CardFooter className="gap-2 pt-0">
         {plateQty > 0 && item.available ? (
-          <div className="flex h-10 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton">
+          <div className="flex h-11 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton sm:h-10">
             <button
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, -1)}
               aria-label={`Remove one ${primaryName}`}
-              className="tap-target inline-flex size-8 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -184,7 +184,7 @@ function MenuCard({ item }: { item: MenuItem }) {
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, 1)}
               aria-label={`Add one more ${primaryName}`}
-              className="tap-target inline-flex size-8 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

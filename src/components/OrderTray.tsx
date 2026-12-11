@@ -226,7 +226,7 @@ export function OrderTray() {
                       <Button
                         variant="outline"
                         size="icon"
-                        className="size-8"
+                        className="size-11 shrink-0 sm:size-8"
                         onClick={() => updateTrayQuantity(entry.itemId, entry.plate, -1)}
                         aria-label={`Decrease ${dishName} quantity`}
                       >
@@ -238,7 +238,7 @@ export function OrderTray() {
                       <Button
                         variant="outline"
                         size="icon"
-                        className="size-8"
+                        className="size-11 shrink-0 sm:size-8"
                         onClick={() => updateTrayQuantity(entry.itemId, entry.plate, 1)}
                         aria-label={`Increase ${dishName} quantity`}
                       >
@@ -247,7 +247,7 @@ export function OrderTray() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="size-8 text-muted-foreground hover:text-terracotta"
+                        className="size-11 shrink-0 sm:size-8 text-muted-foreground hover:text-terracotta"
                         onClick={() => removeFromTray(entry.itemId, entry.plate)}
                         aria-label={`Remove ${dishName}`}
                       >
