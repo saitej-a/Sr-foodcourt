@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { TRANSLATIONS } from '../translations'
+import { DEFAULT_PAIRING_IDS, knownPairingIds, resolveSelectedPairings } from '../lib/pairings'
 import type {
   Accompaniment,
   DiningMode,
@@ -241,8 +242,10 @@ export const DEFAULT_LOCATIONS: LocationBranch[] = [
   },
 ]
 
+const ACCOMPANIMENT_IDS = ACCOMPANIMENTS.map((accompaniment) => accompaniment.id)
+
 function knownPairings(ids: string[]) {
-  return ids.filter((id) => ACCOMPANIMENTS.some((accompaniment) => accompaniment.id === id))
+  return knownPairingIds(ids, ACCOMPANIMENT_IDS)
 }
 
 function hydrateMenuItem(item: MenuItem): MenuItem {
@@ -333,10 +336,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [tray, setTray] = useState<TrayItem[]>(() =>
     readStorage<TrayItem[]>(STORAGE_KEYS.tray, [])
   )
-  const [selectedPairings, setSelectedPairings] = useState<string[]>(() => {
-    const stored = knownPairings(readStorage<string[]>(STORAGE_KEYS.pairings, []))
-    return stored.length > 0 ? stored : ['tomato', 'karampodi']
-  })
+  const [selectedPairings, setSelectedPairings] = useState<string[]>(() =>
+    resolveSelectedPairings(
+      readStorage<string[] | null>(STORAGE_KEYS.pairings, null),
+      ACCOMPANIMENT_IDS
+    )
+  )
   const [diningMode, setDiningMode] = useState<DiningMode>('parcel')
   const [orderNote, setOrderNote] = useState('')
 
@@ -482,7 +487,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setMenuItems(DEFAULT_MENU_ITEMS)
     setLocations(DEFAULT_LOCATIONS)
     setTray([])
-    setSelectedPairings(['tomato', 'karampodi'])
+    setSelectedPairings([...DEFAULT_PAIRING_IDS])
     setOrderNote('')
   }
 
