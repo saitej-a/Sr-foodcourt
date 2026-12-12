@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -14,6 +14,46 @@ export const CAMERA_PRESETS: Record<
   truck: { pos: [3.9, 2.6, 5.0], target: [0, 1.45, -0.2] },
   counter: { pos: [3.25, 2.15, 0.85], target: [1.0, 1.82, -0.62] },
   overhead: { pos: [2.6, 6.8, 2.6], target: [0.05, 1.15, 0] },
+}
+
+type DragState = {
+  /** Truck yaw in radians, advanced by horizontal finger movement. */
+  rotation: number
+  /** Radians per frame remaining after release. */
+  velocity: number
+  dragging: boolean
+  lastX: number
+}
+
+/** Applies finger-drag yaw to the truck only, so the studio stays put. */
+function TruckDragRotator({
+  drag,
+  reducedMotion,
+  children,
+}: {
+  drag: React.RefObject<DragState>
+  reducedMotion: boolean
+  children: React.ReactNode
+}) {
+  const group = useRef<THREE.Group>(null)
+
+  useFrame((_, delta) => {
+    const state = drag.current
+    const node = group.current
+    if (!state || !node) return
+    if (!state.dragging && state.velocity !== 0) {
+      state.rotation += state.velocity * delta * 60
+      state.velocity *= Math.exp(-delta * 5)
+      if (Math.abs(state.velocity) < 0.00002) state.velocity = 0
+    }
+    node.rotation.y = state.rotation
+  })
+
+  useEffect(() => {
+    if (reducedMotion && drag.current) drag.current.velocity = 0
+  }, [reducedMotion, drag])
+
+  return <group ref={group}>{children}</group>
 }
 
 function CameraController({
@@ -103,24 +143,74 @@ function StudioEnvironment() {
   )
 }
 
+/**
+ * The first frames are the expensive ones, so the renderer has to be known
+ * before the canvas exists: `onCreated` only reports back after the studio has
+ * already been compiled at full quality, which costs seconds on a software
+ * renderer (headless checks, llvmpipe VMs, very old phones).
+ */
+function detectSoftwareGl(): boolean {
+  if (typeof document === 'undefined') return false
+  try {
+    const probe = document.createElement('canvas')
+    const gl = (probe.getContext('webgl2') ?? probe.getContext('webgl')) as WebGLRenderingContext | null
+    if (!gl) return false
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : ''
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return /swiftshader|llvmpipe|software|angle \(software/i.test(renderer)
+  } catch {
+    return false
+  }
+}
+
 export function HeroCanvas({
   preset,
   resetSignal,
   reducedMotion,
+  paused = false,
 }: {
   preset: HeroCameraPreset
   resetSignal: number
   reducedMotion: boolean
+  /** Suspends the render loop while another 3D scene (dish viewer) is on screen. */
+  paused?: boolean
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(true)
-  // Drag-to-rotate only where there is a mouse. On phones the canvas must not
-  // swallow vertical swipes, so the camera presets do the exploring there.
-  const dragEnabled = useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches,
-    []
+  // Software renderers (headless checks, low-end phones) stall on the full
+  // studio at high DPI: drop shadows and extra pixels there. Known before the
+  // canvas mounts, so the very first frame is already the cheap one.
+  const [softwareGl, setSoftwareGl] = useState(detectSoftwareGl)
+  // Mouse and trackpad orbit the camera. Touch spins the truck itself through a
+  // pan-y overlay, so a horizontal swipe rotates it and a vertical one still
+  // scrolls the page. Narrow viewports get the touch layer even with a mouse
+  // (the layout is the phone layout there), so the behaviour always matches the
+  // hint that is shown.
+  const [dragEnabled, setDragEnabled] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: fine) and (min-width: 768px)').matches
   )
+
+  useEffect(() => {
+    const query = window.matchMedia('(pointer: fine) and (min-width: 768px)')
+    const update = () => setDragEnabled(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  const drag = useRef<DragState>({ rotation: 0, velocity: 0, dragging: false, lastX: 0 })
+
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = drag.current
+    if (!state.dragging) return
+    state.dragging = false
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
 
   useEffect(() => {
     const el = wrapperRef.current
@@ -133,12 +223,30 @@ export function HeroCanvas({
   }, [])
 
   return (
-    <div ref={wrapperRef} className="h-full w-full">
+    <div ref={wrapperRef} className="relative h-full w-full">
       <Canvas
-        shadows
-        dpr={[1, 1.75]}
-        frameloop={inView ? 'always' : 'never'}
+        shadows={!softwareGl}
+        dpr={softwareGl ? 1 : [1, 1.5]}
+        frameloop={inView && !paused ? 'always' : 'never'}
         camera={{ position: CAMERA_PRESETS.truck.pos, fov: 42 }}
+        onCreated={({ gl }) => {
+          // Software renderers (and some mobile GPUs) drop the context when
+          // readbacks stack up; allow the restore instead of failing forever.
+          gl.domElement.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault()
+          })
+          try {
+            const ext = gl.getContext().getExtension('WEBGL_debug_renderer_info')
+            if (ext) {
+              const renderer = String(gl.getContext().getParameter(ext.UNMASKED_RENDERER_WEBGL))
+              if (/swiftshader|llvmpipe|software|angle \(software/i.test(renderer)) {
+                setSoftwareGl(true)
+              }
+            }
+          } catch {
+            /* keep full quality when the renderer cannot be identified */
+          }
+        }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',
@@ -157,7 +265,7 @@ export function HeroCanvas({
           intensity={2.1}
           color="#FFF1D6"
           castShadow
-          shadow-mapSize={[2048, 2048]}
+          shadow-mapSize={[1024, 1024]}
           shadow-bias={-0.0004}
           shadow-normalBias={0.02}
           shadow-camera-near={1}
@@ -171,14 +279,16 @@ export function HeroCanvas({
         <directionalLight position={[1.5, 2.4, 6]} intensity={0.45} color="#FFE7C2" />
 
         <Suspense fallback={null}>
-          <FoodTruck reducedMotion={reducedMotion} />
+          <TruckDragRotator drag={drag} reducedMotion={reducedMotion}>
+            <FoodTruck reducedMotion={reducedMotion} />
+          </TruckDragRotator>
           <ContactShadows
             position={[0, -0.44, 0]}
             opacity={0.34}
             scale={12}
             blur={2.4}
             far={4.5}
-            resolution={512}
+            resolution={softwareGl ? 256 : 512}
             color="#191613"
           />
         </Suspense>
@@ -200,6 +310,29 @@ export function HeroCanvas({
           />
         )}
       </Canvas>
+
+      {!dragEnabled && (
+        <div
+          className="absolute inset-0"
+          style={{ touchAction: 'pan-y' }}
+          onPointerDown={(event) => {
+            drag.current.dragging = true
+            drag.current.lastX = event.clientX
+            drag.current.velocity = 0
+            event.currentTarget.setPointerCapture?.(event.pointerId)
+          }}
+          onPointerMove={(event) => {
+            const state = drag.current
+            if (!state.dragging) return
+            const step = (event.clientX - state.lastX) * 0.009
+            state.lastX = event.clientX
+            state.rotation += step
+            state.velocity = reducedMotion ? 0 : step
+          }}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        />
+      )}
     </div>
   )
 }

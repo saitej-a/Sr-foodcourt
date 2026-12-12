@@ -104,6 +104,10 @@ export function FoodViewer3D() {
   const [angle, setAngle] = useState<ViewerAngle>('threeQuarter')
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
   const webglOk = useMemo(() => isWebGLAvailable(), [])
+  // Software renderers (headless checks, low-end devices) stall on shadows and
+  // high DPI here: the viewer keeps its own render loop while the dialog is up,
+  // so drop the expensive passes there the way the hero scene does.
+  const [softwareGl, setSoftwareGl] = useState(false)
 
   useEffect(() => {
     setAngle('threeQuarter')
@@ -132,9 +136,24 @@ export function FoodViewer3D() {
                 fallbackBody={t.webglUnavailableBody}
               >
                 <Canvas
-                  shadows
-                  dpr={[1, 2]}
+                  shadows={!softwareGl}
+                  dpr={softwareGl ? 1 : [1, 1.5]}
                   camera={{ position: VIEWER_ANGLES.threeQuarter.pos, fov: 36 }}
+                  onCreated={({ gl }) => {
+                    try {
+                      const ext = gl.getContext().getExtension('WEBGL_debug_renderer_info')
+                      if (ext) {
+                        const renderer = String(
+                          gl.getContext().getParameter(ext.UNMASKED_RENDERER_WEBGL)
+                        )
+                        if (/swiftshader|llvmpipe|software|angle \(software/i.test(renderer)) {
+                          setSoftwareGl(true)
+                        }
+                      }
+                    } catch {
+                      /* keep full quality when the renderer cannot be identified */
+                    }
+                  }}
                   gl={{
                     antialias: true,
                     toneMapping: THREE.ACESFilmicToneMapping,
@@ -150,7 +169,7 @@ export function FoodViewer3D() {
                     intensity={2.2}
                     color="#FFF2DC"
                     castShadow
-                    shadow-mapSize={[2048, 2048]}
+                    shadow-mapSize={[1024, 1024]}
                     shadow-bias={-0.0004}
                     shadow-normalBias={0.015}
                     shadow-camera-near={0.5}
@@ -186,7 +205,7 @@ export function FoodViewer3D() {
                       scale={5}
                       blur={2.2}
                       far={2.2}
-                      resolution={512}
+                      resolution={softwareGl ? 256 : 512}
                       color="#191613"
                     />
                   </Suspense>
@@ -199,7 +218,7 @@ export function FoodViewer3D() {
                     enablePan={false}
                     enableDamping
                     dampingFactor={0.07}
-                    autoRotate={!prefersReducedMotion}
+                    autoRotate={!prefersReducedMotion && !softwareGl}
                     autoRotateSpeed={0.9}
                     minDistance={1.6}
                     maxDistance={4.2}

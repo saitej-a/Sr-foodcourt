@@ -1,28 +1,36 @@
+import { useRef } from 'react'
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useReveal } from '@/lib/useReveal'
+import { TextReveal } from '@/components/motion/TextReveal'
 
 export function LocationsSection() {
   const { locations, language, t } = useStore()
+  const sectionRef = useRef<HTMLElement>(null)
+  useReveal(sectionRef)
 
   return (
     <section
+      ref={sectionRef}
       id="locations-section"
       className="border-t border-border bg-secondary/50"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
           <div>
-            <h2
+            <TextReveal
+              as="h2"
               className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${
                 language === 'te' ? 'telugu-text' : ''
               }`}
             >
               {t.locationsTitle}
-            </h2>
+            </TextReveal>
             <p
+              data-reveal
               className={`mt-1 text-sm font-medium text-muted-foreground ${
                 language === 'te' ? 'telugu-text' : ''
               }`}
@@ -30,7 +38,10 @@ export function LocationsSection() {
               {t.locationsSubtitle}
             </p>
           </div>
-          <span className={`font-mono text-xs font-semibold tabular-nums text-muted-foreground ${language === 'te' ? 'telugu-text font-sans' : ''}`}>
+          <span
+            data-reveal
+            className={`font-mono text-xs font-semibold tabular-nums text-muted-foreground ${language === 'te' ? 'telugu-text font-sans' : ''}`}
+          >
             {locations.length} {locations.length === 1 ? t.stopsSingle : t.stopsPlural}
           </span>
         </div>
@@ -43,7 +54,11 @@ export function LocationsSection() {
             const highlights = language === 'te' ? loc.highlightsTe : loc.highlightsEn
 
             return (
-              <Card key={loc.id} className="flex flex-col justify-between hover:border-tawa/60">
+              <Card
+                key={loc.id}
+                data-reveal="lift"
+                className="flex flex-col justify-between hover:-translate-y-0.5 hover:border-tawa/60"
+              >
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>

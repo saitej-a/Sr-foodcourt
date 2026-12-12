@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Lock, ShoppingBag } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,29 @@ const NAV_LINKS = [
 
 export function Header() {
   const { language, toggleLanguage, t, trayCount, setTrayOpen, setAdminOpen } = useStore()
+  const [activeHref, setActiveHref] = useState<string>('')
+
+  // Which section owns the middle of the screen right now, so the nav can mark
+  // it. One observer, observed once: no scroll handler per frame.
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) => document.querySelector<HTMLElement>(link.href)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    )
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const inBand = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (inBand?.target.id) setActiveHref(`#${inBand.target.id}`)
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   const chooseLanguage = (next: 'en' | 'te') => {
     if (language !== next) toggleLanguage()
@@ -58,9 +82,14 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded px-1.5 py-1 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-current={activeHref === link.href ? 'true' : undefined}
+              className="group relative rounded px-1.5 py-1 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:text-foreground"
             >
               {t[link.key]}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-1 -bottom-0.5 h-px origin-left scale-x-0 bg-current transition-transform duration-300 ease-out-expo group-hover:scale-x-100 group-aria-[current=true]:scale-x-100"
+              />
             </a>
           ))}
         </nav>

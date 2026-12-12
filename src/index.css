@@ -67,6 +67,34 @@
       font-size: 16px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Lenis smooth scrolling — see src/lib/smoothScroll.ts */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 .telugu-text {
@@ -79,6 +107,21 @@
 
 .copy-pretty {
   text-wrap: pretty;
+}
+
+/*
+ * SplitText masks each line with `overflow: clip`, whose box is the line box.
+ * A little bleed keeps descenders (and Telugu's taller glyphs) from being
+ * shaved off once the line has landed, without shifting the layout.
+ */
+.text-reveal-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* The masked hero headline: the clip does the revealing, so never crop it. */
+.text-reveal-block > [data-text-inner] {
+  display: block;
 }
 
 .tap-target {
