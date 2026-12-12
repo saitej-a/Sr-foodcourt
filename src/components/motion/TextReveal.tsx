@@ -191,6 +191,10 @@ export function TextReveal({
     {
       ref,
       id,
+      // SplitText rewrites this element's innerHTML and its revert() restores
+      // that captured copy, so React must remount the element when the words
+      // change instead of patching text nodes GSAP has moved.
+      key: mode === 'lines' ? textKey : undefined,
       className: `text-reveal ${mode === 'block' ? 'text-reveal-block' : ''} ${className ?? ''}`,
       ...rest,
     },
