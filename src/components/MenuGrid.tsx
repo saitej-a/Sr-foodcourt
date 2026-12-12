@@ -275,7 +275,7 @@ export function MenuGrid() {
 
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
-      Flip.from(state, { duration: 0.42, ease: 'token-out', stagger: 0.012 })
+      Flip.from(state, { duration: 0.75, ease: 'token-out', stagger: 0.02 })
       return () => mm.revert()
     })
     return () => mm.revert()

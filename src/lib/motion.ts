@@ -12,19 +12,19 @@ export const MOTION_REDUCED = '(prefers-reduced-motion: reduce)'
 /** Same curve as --ease-out / --ease-out-expo in index.css. */
 export const EASE = 'token-out'
 
-/** Seconds, for GSAP. Micro-interactions 200–350 ms, reveals 600–900 ms, hero 800–1200 ms. */
+/** Seconds, for GSAP. Micro-interactions 350–500 ms, reveals 1.1–1.4 s, hero 1.6–1.9 s. */
 export const DUR = {
-  micro: 0.22,
-  ui: 0.32,
-  reveal: 0.78,
-  hero: 1.05,
+  micro: 0.36,
+  ui: 0.5,
+  reveal: 1.3,
+  hero: 1.8,
 } as const
 
 /** Seconds between siblings in a staggered group. */
 export const STAGGER = {
-  cards: 0.07,
-  lines: 0.09,
-  hero: 0.08,
+  cards: 0.12,
+  lines: 0.15,
+  hero: 0.13,
 } as const
 
 export type MotionTier = 'phone' | 'tablet' | 'desktop'
@@ -51,7 +51,7 @@ export function revealDistance(tier: MotionTier): number {
 }
 
 export function revealDuration(tier: MotionTier): number {
-  return tier === 'phone' ? 0.68 : DUR.reveal
+  return tier === 'phone' ? 1.15 : DUR.reveal
 }
 
 let configured = false

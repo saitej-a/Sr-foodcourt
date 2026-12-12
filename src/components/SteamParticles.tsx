@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
 interface SteamParticlesProps {
@@ -44,6 +44,7 @@ export function SteamParticles({
   const meshRef = useRef<THREE.InstancedMesh>(null)
   const texture = useSteamTexture()
   const dummy = useMemo(() => new THREE.Object3D(), [])
+  const invalidate = useThree((state) => state.invalidate)
 
   const seeds = useMemo(() => {
     return Array.from({ length: count }, (_, i) => ({
@@ -60,6 +61,7 @@ export function SteamParticles({
   useFrame(({ clock, camera }) => {
     const mesh = meshRef.current
     if (!mesh) return
+    invalidate()
     const t = clock.getElapsedTime()
 
     for (let i = 0; i < count; i++) {

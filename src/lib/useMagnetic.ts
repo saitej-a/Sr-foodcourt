@@ -17,8 +17,8 @@ export function useMagnetic<T extends HTMLElement>(strength = 0.22) {
     mm.add(
       `${MOTION_OK} and (hover: hover) and (pointer: fine) and (min-width: 1024px)`,
       () => {
-        const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'token-out' })
-        const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'token-out' })
+        const xTo = gsap.quickTo(el, 'x', { duration: 0.9, ease: 'token-out' })
+        const yTo = gsap.quickTo(el, 'y', { duration: 0.9, ease: 'token-out' })
 
         const move = (event: PointerEvent) => {
           const rect = el.getBoundingClientRect()

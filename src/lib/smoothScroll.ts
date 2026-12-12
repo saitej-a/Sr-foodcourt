@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger } from '@/lib/gsap'
 let lenis: Lenis | null = null
 
 const HEADER_GAP = 16
-const ANCHOR_DURATION = 1.15
+const ANCHOR_DURATION = 1.8
 
 function headerOffset() {
   const header = document.querySelector('header')
@@ -59,7 +59,7 @@ export function useSmoothScroll(locked = false) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const instance = new Lenis({
-      lerp: 0.09,
+      lerp: 0.055,
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
       smoothWheel: true,

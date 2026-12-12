@@ -57,14 +57,14 @@ export function Hero3D() {
 
       tl.from(
         copy,
-        { y: 22, opacity: 0, duration: 0.85, stagger: 0.09, clearProps: 'transform,opacity' },
-        0.18
+        { y: 22, opacity: 0, duration: 1.45, stagger: 0.15, clearProps: 'transform,opacity' },
+        0.3
       )
       if (stage) {
         tl.from(
           stage,
-          { y: 30, opacity: 0, scale: 0.99, duration: 1.05, clearProps: 'transform,opacity' },
-          0.1
+          { y: 30, opacity: 0, scale: 0.99, duration: 1.8, clearProps: 'transform,opacity' },
+          0.15
         )
       }
     })
@@ -87,7 +87,7 @@ export function Hero3D() {
         {
           yPercent: 3,
           ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.7 },
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 1.2 },
         }
       )
       return () => {

@@ -587,7 +587,7 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
         </mesh>
         <mesh position={[1.17, 1.52, -0.22]}>
           <cylinderGeometry args={[0.088, 0.088, 0.012, 28]} />
-          <meshStandardMaterial color="#FFF9EA" roughness={0.55} />
+          <meshStandardMaterial color="#C1401D" roughness={0.42} />
         </mesh>
         <mesh position={[1.18, 1.47, 0.05]} castShadow>
           <cylinderGeometry args={[0.085, 0.072, 0.085, 24]} />
@@ -595,7 +595,7 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
         </mesh>
         <mesh position={[1.18, 1.515, 0.05]}>
           <cylinderGeometry args={[0.074, 0.074, 0.01, 24]} />
-          <meshStandardMaterial color="#B4441F" roughness={0.45} />
+          <meshStandardMaterial color="#C79F6B" roughness={0.58} />
         </mesh>
         <mesh position={[1.24, 1.6, 0.34]} rotation={[0.3, 0, 0.5]}>
           <cylinderGeometry args={[0.012, 0.012, 0.3, 10]} />

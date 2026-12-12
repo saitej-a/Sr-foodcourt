@@ -42,7 +42,7 @@ export function Parallax({  children,
             trigger: outerEl,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.9,
+            scrub: 1.4,
           },
         }
       )

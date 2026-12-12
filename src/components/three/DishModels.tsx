@@ -108,31 +108,33 @@ export function DishThali() {
 
 type KatoriProps = {
   position: [number, number, number]
-  kind: 'coconut' | 'sambar'
+  kind: 'tomato' | 'groundnut'
 }
 
-/** Stainless katori with chutney or sambar, tempering and an oil sheen. */
+/** Stainless katori with tomato or peanut chutney, tempering and an oil sheen. */
 export function Katori({ position, kind }: KatoriProps) {
-  const coconut = useDisposable(() =>
+  const tomato = useDisposable(() =>
     createFoodSurface({
-      base: '#FCFAF2',
-      shade: '#E4DFCE',
-      highlight: '#FFFFFF',
-      poreCount: 260,
-      poreSize: 2.2,
-      grain: 0.4,
+      base: '#C1401D',
+      shade: '#8A2610',
+      highlight: '#E4663C',
+      poreCount: 200,
+      poreSize: 2.4,
+      grain: 0.5,
+      speckle: '#F2C24A',
+      speckleCount: 70,
     })
   )
-  const sambar = useDisposable(() =>
+  const groundnut = useDisposable(() =>
     createFoodSurface({
-      base: '#C34A1E',
-      shade: '#8E2A0E',
-      highlight: '#E97840',
-      poreCount: 180,
+      base: '#C79F6B',
+      shade: '#9A7443',
+      highlight: '#E6C99B',
+      poreCount: 340,
       poreSize: 2.6,
-      grain: 0.55,
-      speckle: '#F0A24B',
-      speckleCount: 60,
+      grain: 0.62,
+      speckle: '#8B5A2F',
+      speckleCount: 90,
     })
   )
 
@@ -155,7 +157,7 @@ export function Katori({ position, kind }: KatoriProps) {
   )
   useEffect(() => () => bowlGeometry.dispose(), [bowlGeometry])
 
-  const surface = kind === 'coconut' ? coconut : sambar
+  const surface = kind === 'tomato' ? tomato : groundnut
 
   return (
     <group position={position}>
@@ -174,13 +176,13 @@ export function Katori({ position, kind }: KatoriProps) {
           map={surface.map}
           bumpMap={surface.bumpMap}
           bumpScale={0.006}
-          roughness={kind === 'coconut' ? 0.62 : 0.32}
+          roughness={kind === 'tomato' ? 0.32 : 0.62}
           metalness={0.02}
-          clearcoat={kind === 'sambar' ? 0.5 : 0.15}
+          clearcoat={kind === 'tomato' ? 0.5 : 0.15}
           clearcoatRoughness={0.3}
         />
       </mesh>
-      {kind === 'coconut' ? (
+      {kind === 'tomato' ? (
         <group>
           {[
             [0.05, 0.112, -0.03],
@@ -203,14 +205,16 @@ export function Katori({ position, kind }: KatoriProps) {
         </group>
       ) : (
         <group>
-          <mesh position={[0.02, 0.107, 0]} rotation={[0.1, 0.4, Math.PI / 2]}>
-            <cylinderGeometry args={[0.022, 0.026, 0.16, 12]} />
-            <meshStandardMaterial color="#7E6A3C" roughness={0.78} />
-          </mesh>
-          <mesh position={[-0.02, 0.106, 0]}>
-            <sphereGeometry args={[0.05, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color="#D8B26A" roughness={0.7} />
-          </mesh>
+          {[
+            [0.03, 0.111, -0.02, 0.017],
+            [-0.045, 0.11, 0.035, 0.014],
+            [0.005, 0.112, 0.065, 0.011],
+          ].map(([x, y, z, r], i) => (
+            <mesh key={`nut${i}`} position={[x, y, z]} rotation={[0.2 * i, i * 0.9, 0.3]}>
+              <sphereGeometry args={[r, 10, 8]} />
+              <meshStandardMaterial color={i === 1 ? '#E3C79B' : '#D8B26A'} roughness={0.72} />
+            </mesh>
+          ))}
         </group>
       )}
     </group>

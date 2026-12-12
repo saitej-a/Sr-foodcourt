@@ -27,6 +27,7 @@ Everything motion-related goes through these files. Do not add a second animatio
 - Reveals are transform/opacity only, `matchMedia`-gated, and never set `will-change` on below-fold targets.
 - `HeroScene.tsx` probes the WebGL renderer before the canvas mounts (`detectSoftwareGl()`) so software renderers get dpr 1 and no shadows from the first frame, not after `onCreated`.
 - Under `prefers-reduced-motion: reduce` no element is ever hidden: all reveals live inside `gsap.matchMedia(MOTION_OK)`.
+- `FoodViewer3D.tsx` switches its canvas to `frameloop="demand"` when the renderer is software GL, and drops auto-rotate and steam there. Frames are requested by the camera tween, by `OrbitControls` change events and by `SteamParticles`, so the plate still moves on drag while an idle viewer paints nothing.
 
 ## Where to add a reveal
 Put `data-reveal` (or `data-reveal="lift"`) on the element and make sure its section calls `useReveal(ref)`. Headings that should mask get `<TextReveal as="h2">`. Nothing global scans the DOM.

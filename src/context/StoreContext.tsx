@@ -26,11 +26,11 @@ export const ADMIN_DEMO_PIN = '1234'
 
 export const ACCOMPANIMENTS: Accompaniment[] = [
   {
-    id: 'coconut',
-    nameEn: 'Fresh Coconut Chutney',
-    nameTe: 'కొబ్బరి చట్నీ',
-    noteEn: 'Stone-ground coconut with green chilli and curry-leaf tempering.',
-    noteTe: 'పచ్చిమిర్చి, కరివేపాకు తాలింపుతో రుబ్బిన తాజా కొబ్బరి చట్నీ.',
+    id: 'tomato',
+    nameEn: 'Tomato Chutney',
+    nameTe: 'టొమాటో చట్నీ',
+    noteEn: 'Slow-cooked tomato and onion with red chilli, tamarind, and mustard tempering.',
+    noteTe: 'టమాటా, ఉల్లిపాయ, ఎండుమిర్చి, చింతపండు, ఆవాల తాలింపుతో వేడి టొమాటో చట్నీ.',
   },
   {
     id: 'allam',
@@ -38,13 +38,6 @@ export const ACCOMPANIMENTS: Accompaniment[] = [
     nameTe: 'అల్లం పచ్చడి',
     noteEn: 'Warm ginger pounded with tamarind, red chilli, and jaggery.',
     noteTe: 'చింతపండు, బెల్లం, ఎండుమిర్చితో నూరిన అల్లం పచ్చడి.',
-  },
-  {
-    id: 'sambar',
-    nameEn: 'Hot Drumstick Sambar',
-    nameTe: 'వేడి సాంబార్',
-    noteEn: 'Simmered toor dal with drumstick, tamarind, and house podi.',
-    noteTe: 'మునగకాయ, చింతపండు మరియు ఇంట్లో చేసిన మసాలాతో కందిపప్పు సాంబార్.',
   },
   {
     id: 'groundnut',
@@ -84,7 +77,7 @@ const PRESET_DEFAULTS: Record<
       'Pillow-soft wet-stone ground rice & urad cakes steamed from 6:00 AM, finished with karampodi and ghee.',
     descriptionTe:
       'ఉదయం 6:00 నుండి ఆవిరిపై ఉడికించిన మృదువైన ఇడ్లీలు, కారప్పొడి మరియు నెయ్యితో.',
-    pairings: ['coconut', 'groundnut', 'karampodi'],
+    pairings: ['tomato', 'groundnut', 'karampodi'],
   },
   vada: {
     category: 'fried',
@@ -92,7 +85,7 @@ const PRESET_DEFAULTS: Record<
       'Hand-aerated black gram rings studded with crushed black pepper, ginger, and curry leaves.',
     descriptionTe:
       'మిరియాలు, అల్లం, కరివేపాకుతో కలిపి క్రిస్పీగా వేయించిన మినప గారెలు.',
-    pairings: ['coconut', 'sambar', 'allam'],
+    pairings: ['tomato', 'groundnut', 'allam'],
   },
   bonda: {
     category: 'fried',
@@ -100,7 +93,7 @@ const PRESET_DEFAULTS: Record<
       'Golden crisp fritters with an airy fermented center flecked with green chilli, ginger, and coconut.',
     descriptionTe:
       'పచ్చిమిర్చి, అల్లం, కొబ్బరి ముక్కలతో లోపల మృదువుగా, బయట కరకరలాడే మైసూర్ బోండా.',
-    pairings: ['groundnut', 'allam', 'coconut'],
+    pairings: ['groundnut', 'allam', 'tomato'],
   },
   pesarattu: {
     category: 'tawa',
@@ -108,7 +101,7 @@ const PRESET_DEFAULTS: Record<
       'Whole green moong dal crepe seared crisp on cast iron with chopped shallots, ginger, and cumin.',
     descriptionTe:
       'పెసరపప్పు పిండితో ఉల్లిపాయలు, అల్లం, జీలకర్ర వేసి కాల్చిన క్రిస్పీ పెసరట్టు.',
-    pairings: ['allam', 'coconut'],
+    pairings: ['allam', 'tomato'],
   },
   dosa: {
     category: 'tawa',
@@ -116,7 +109,7 @@ const PRESET_DEFAULTS: Record<
       'Overnight fermented batter ladled onto a seasoned iron tawa for a lacy, golden-crisp ghee finish.',
     descriptionTe:
       'రాత్రంతా పులియబెట్టిన పిండితో తవాపై బంగారు రంగులో కాల్చిన నెయ్యి దోశ.',
-    pairings: ['coconut', 'allam', 'sambar'],
+    pairings: ['tomato', 'allam', 'karampodi'],
   },
   puri: {
     category: 'fried',
@@ -124,7 +117,7 @@ const PRESET_DEFAULTS: Record<
       'Whole-wheat dough rolled with fine semolina for a blistered golden puff, served with potato bhaji.',
     descriptionTe:
       'గోధుమ పిండి, రవ్వతో ఉబ్బిన బంగారు పూరీలు, వేడి ఆలూ కూరతో.',
-    pairings: ['bhaji', 'coconut'],
+    pairings: ['bhaji', 'tomato'],
   },
   uthappa: {
     category: 'tawa',
@@ -132,7 +125,7 @@ const PRESET_DEFAULTS: Record<
       'Thick, porous savory griddle pancake topped with caramelized onions, green chillies, and coriander.',
     descriptionTe:
       'ఉల్లిపాయ ముక్కలు, పచ్చిమిర్చి, కొత్తిమీరతో మందంగా కాల్చిన రుచికరమైన ఊతప్పం.',
-    pairings: ['allam', 'coconut', 'sambar'],
+    pairings: ['allam', 'tomato', 'groundnut'],
   },
 }
 
@@ -248,15 +241,20 @@ export const DEFAULT_LOCATIONS: LocationBranch[] = [
   },
 ]
 
+function knownPairings(ids: string[]) {
+  return ids.filter((id) => ACCOMPANIMENTS.some((accompaniment) => accompaniment.id === id))
+}
+
 function hydrateMenuItem(item: MenuItem): MenuItem {
   const presetInfo = PRESET_DEFAULTS[item.modelPreset] ?? PRESET_DEFAULTS.dosa
+  const storedPairings = knownPairings(item.pairings ?? presetInfo.pairings)
   return {
     ...item,
     allowHalfPlate: item.allowHalfPlate ?? item.id !== 'pesarattu',
     category: item.category ?? presetInfo.category,
     descriptionEn: item.descriptionEn ?? presetInfo.descriptionEn,
     descriptionTe: item.descriptionTe ?? presetInfo.descriptionTe,
-    pairings: item.pairings ?? presetInfo.pairings,
+    pairings: storedPairings.length > 0 ? storedPairings : presetInfo.pairings,
   }
 }
 
@@ -335,9 +333,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [tray, setTray] = useState<TrayItem[]>(() =>
     readStorage<TrayItem[]>(STORAGE_KEYS.tray, [])
   )
-  const [selectedPairings, setSelectedPairings] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.pairings, ['coconut', 'sambar'])
-  )
+  const [selectedPairings, setSelectedPairings] = useState<string[]>(() => {
+    const stored = knownPairings(readStorage<string[]>(STORAGE_KEYS.pairings, []))
+    return stored.length > 0 ? stored : ['tomato', 'karampodi']
+  })
   const [diningMode, setDiningMode] = useState<DiningMode>('parcel')
   const [orderNote, setOrderNote] = useState('')
 
@@ -483,7 +482,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setMenuItems(DEFAULT_MENU_ITEMS)
     setLocations(DEFAULT_LOCATIONS)
     setTray([])
-    setSelectedPairings(['coconut', 'sambar'])
+    setSelectedPairings(['tomato', 'karampodi'])
     setOrderNote('')
   }
 

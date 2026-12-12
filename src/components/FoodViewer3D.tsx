@@ -38,7 +38,7 @@ function ViewerCameraController({
   angle: ViewerAngle
   controlsRef: React.RefObject<OrbitControlsImpl | null>
 }) {
-  const { camera } = useThree()
+  const { camera, invalidate } = useThree()
   const desiredPos = useRef(new THREE.Vector3(...VIEWER_ANGLES.threeQuarter.pos))
   const desiredTarget = useRef(new THREE.Vector3(...VIEWER_ANGLES.threeQuarter.target))
   const animating = useRef(false)
@@ -48,10 +48,12 @@ function ViewerCameraController({
     desiredPos.current.set(...cfg.pos)
     desiredTarget.current.set(...cfg.target)
     animating.current = true
-  }, [angle])
+    invalidate()
+  }, [angle, invalidate])
 
   useFrame((_, delta) => {
     if (!animating.current) return
+    invalidate()
     const step = 1 - Math.exp(-delta * 7)
     camera.position.lerp(desiredPos.current, step)
     if (controlsRef.current) {
@@ -137,6 +139,7 @@ export function FoodViewer3D() {
               >
                 <Canvas
                   shadows={!softwareGl}
+                  frameloop={softwareGl ? 'demand' : 'always'}
                   dpr={softwareGl ? 1 : [1, 1.5]}
                   camera={{ position: VIEWER_ANGLES.threeQuarter.pos, fov: 36 }}
                   onCreated={({ gl }) => {
@@ -185,10 +188,10 @@ export function FoodViewer3D() {
                   <Suspense fallback={null}>
                     <group position={[0, -0.05, 0]}>
                       <DishThali />
-                      <Katori position={[0.8, -0.17, -0.44]} kind="coconut" />
-                      <Katori position={[0.82, -0.17, 0.42]} kind="sambar" />
+                      <Katori position={[0.8, -0.17, -0.44]} kind="tomato" />
+                      <Katori position={[0.82, -0.17, 0.42]} kind="groundnut" />
                       <DishGeometry preset={item.modelPreset} plate={effectivePlate} />
-                      {!prefersReducedMotion && (
+                      {!prefersReducedMotion && !softwareGl && (
                         <SteamParticles
                           origin={[-0.12, 0.02, 0]}
                           count={18}
