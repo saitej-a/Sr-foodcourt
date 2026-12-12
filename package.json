@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:text-reveal": "node scripts/check-text-reveal.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.2",
