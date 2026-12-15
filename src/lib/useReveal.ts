@@ -1,12 +1,12 @@
 import { useEffect, type RefObject } from 'react'
 import {
   MOTION_OK,
-  STAGGER,
   ScrollTrigger,
   gsap,
   motionTier,
   revealDistance,
   revealDuration,
+  revealStagger,
 } from '@/lib/motion'
 
 /**
@@ -32,6 +32,8 @@ export function useReveal(scope: RefObject<HTMLElement>, selector = '[data-revea
       const tier = motionTier()
       const distance = revealDistance(tier)
       const duration = revealDuration(tier)
+      const stagger = revealStagger(tier)
+      const isPhone = tier === 'phone'
       const targets = gsap.utils
         .toArray<HTMLElement>(selector, root)
         .filter((el) => el.dataset.motionRevealed !== 'true')
@@ -59,7 +61,7 @@ export function useReveal(scope: RefObject<HTMLElement>, selector = '[data-revea
             scale: 1,
             duration,
             ease: 'token-out',
-            stagger: variant === 'fade' ? STAGGER.cards / 2 : STAGGER.cards,
+            stagger: variant === 'fade' ? stagger / 2 : stagger,
             overwrite: true,
             clearProps: 'transform,opacity,willChange',
           })
@@ -93,16 +95,16 @@ export function useReveal(scope: RefObject<HTMLElement>, selector = '[data-revea
       })
 
       ScrollTrigger.batch(targets, {
-        start: 'top 88%',
+        start: isPhone ? 'top 96%' : 'top 88%',
         once: true,
-        interval: 0.12,
+        interval: isPhone ? 0.04 : 0.12,
         batchMax: 6,
         onEnter: show,
       })
 
       // Content that is already on screen when the page settles (or that can
       // never cross the line at maximum scroll) shows up regardless.
-      const settle = gsap.delayedCall(0.4, catchUp)
+      const settle = gsap.delayedCall(isPhone ? 0.18 : 0.4, catchUp)
       ScrollTrigger.addEventListener('scrollEnd', catchUp)
       window.addEventListener('load', catchUp)
 

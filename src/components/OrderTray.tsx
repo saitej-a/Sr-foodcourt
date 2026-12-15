@@ -150,7 +150,7 @@ export function OrderTray() {
                         key={branch.id}
                         type="button"
                         onClick={() => setSelectedBranchId(branch.id)}
-                        className={`tap-target rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${selectedBranch?.id === branch.id
+                        className={`tap-target rounded-md border px-2.5 py-1 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${selectedBranch?.id === branch.id
                           ? 'border-tawa bg-tawa text-cotton'
                           : 'border-border bg-card text-foreground hover:border-tawa'
                           } ${language === 'te' ? 'telugu-text' : ''}`}
@@ -178,7 +178,7 @@ export function OrderTray() {
                       key={mode}
                       type="button"
                       onClick={() => setDiningMode(mode)}
-                      className={`tap-target rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${diningMode === mode
+                      className={`tap-target rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${diningMode === mode
                         ? 'border-tawa bg-tawa text-cotton'
                         : 'border-border bg-card text-foreground hover:border-tawa/60'
                         } ${language === 'te' ? 'telugu-text' : ''}`}

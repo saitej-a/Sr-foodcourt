@@ -47,11 +47,15 @@ export function motionTier(): MotionTier {
 
 /** How far a reveal travels on entry. Phones get less travel: cheaper, calmer. */
 export function revealDistance(tier: MotionTier): number {
-  return tier === 'phone' ? 18 : 28
+  return tier === 'phone' ? 12 : 28
 }
 
 export function revealDuration(tier: MotionTier): number {
-  return tier === 'phone' ? 1.15 : DUR.reveal
+  return tier === 'phone' ? 0.45 : DUR.reveal
+}
+
+export function revealStagger(tier: MotionTier): number {
+  return tier === 'phone' ? 0.05 : STAGGER.cards
 }
 
 let configured = false

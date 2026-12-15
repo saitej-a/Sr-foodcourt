@@ -5,6 +5,7 @@ import { Header } from '@/components/Header'
 import { Hero3D } from '@/components/Hero3D'
 import { MenuGrid } from '@/components/MenuGrid'
 import { PairingsSection } from '@/components/PairingsSection'
+import { GallerySection } from '@/components/GallerySection'
 import { LocationsSection } from '@/components/LocationsSection'
 import { FloatingTrayBar, OrderTray } from '@/components/OrderTray'
 import { AnimationProvider } from '@/components/motion/AnimationProvider'
@@ -65,22 +66,14 @@ export default function App() {
         <StoreProvider>
           <div className="min-h-dvh bg-background text-foreground">
             <Header />
-            <SmoothScrolling />
-            <div id="smooth-wrapper" className="overflow-x-clip">
-              <div
-                id="smooth-content"
-                className="flex min-h-dvh flex-col bg-background text-foreground"
-                style={{ paddingTop: 'var(--header-height)' }}
-              >
-                <main className="flex-1">
-                  <Hero3D />
-                  <MenuGrid />
-                  <PairingsSection />
-                  <LocationsSection />
-                </main>
-                <Footer />
-              </div>
-            </div>
+            <main className="flex-1">
+              <Hero3D />
+              <MenuGrid />
+              <PairingsSection />
+              <GallerySection />
+              <LocationsSection />
+            </main>
+            <Footer />
             <FloatingTrayBar />
             <Suspense fallback={null}>
               <FoodViewer3D />

@@ -49,6 +49,7 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: none;
   }
 
@@ -107,9 +108,19 @@
   display: block;
 }
 
-.tap-target {
+.tap-target,
+button,
+a,
+[role='button'] {
   touch-action: manipulation;
+}
+
+.tap-target,
+button,
+[role='button'] {
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* Fingers need 44px: coarse pointers get a comfortable minimum on every control */
@@ -145,10 +156,4 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #9B8D73;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }

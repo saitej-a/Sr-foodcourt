@@ -110,6 +110,21 @@ export function FoodViewer3D() {
   // high DPI here: the viewer keeps its own render loop while the dialog is up,
   // so drop the expensive passes there the way the hero scene does.
   const [softwareGl, setSoftwareGl] = useState(false)
+  const [isCompact, setIsCompact] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: coarse), (max-width: 767px)').matches
+  )
+
+  useEffect(() => {
+    const query = window.matchMedia('(pointer: coarse), (max-width: 767px)')
+    const update = () => setIsCompact(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  const lowPower = softwareGl || isCompact
 
   useEffect(() => {
     setAngle('threeQuarter')
@@ -138,9 +153,9 @@ export function FoodViewer3D() {
                 fallbackBody={t.webglUnavailableBody}
               >
                 <Canvas
-                  shadows={!softwareGl}
+                  shadows={!lowPower}
                   frameloop={softwareGl ? 'demand' : 'always'}
-                  dpr={softwareGl ? 1 : [1, 1.5]}
+                  dpr={softwareGl ? 1 : isCompact ? [1, 1.25] : [1, 1.5]}
                   camera={{ position: VIEWER_ANGLES.threeQuarter.pos, fov: 36 }}
                   onCreated={({ gl }) => {
                     try {
@@ -203,12 +218,13 @@ export function FoodViewer3D() {
                       )}
                     </group>
                     <ContactShadows
+                      frames={1}
                       position={[0, -0.27, 0]}
                       opacity={0.32}
                       scale={5}
                       blur={2.2}
                       far={2.2}
-                      resolution={softwareGl ? 256 : 512}
+                      resolution={lowPower ? 256 : 512}
                       color="#191613"
                     />
                   </Suspense>
@@ -240,13 +256,13 @@ export function FoodViewer3D() {
             )}
 
             <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 rounded-md border border-border bg-card/90 px-2.5 py-1 text-[11px] font-medium text-foreground/85 backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 rounded-md border border-border bg-card/95 px-2.5 py-1 text-[11px] font-medium text-foreground/85 md:bg-card/90 md:backdrop-blur-sm">
                 <Move3d className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                 <span className={language === 'te' ? 'telugu-text' : ''}>{t.viewerHint}</span>
               </div>
 
               {webglOk && (
-                <div className="pointer-events-auto flex items-center gap-1 rounded-md border border-border bg-card/90 p-1 backdrop-blur-sm">
+                <div className="pointer-events-auto flex items-center gap-1 rounded-md border border-border bg-card/95 p-1 md:bg-card/90 md:backdrop-blur-sm">
                   {(
                     [
                       ['threeQuarter', t.viewerAngleThreeQuarter],
@@ -258,7 +274,7 @@ export function FoodViewer3D() {
                       key={key}
                       type="button"
                       onClick={() => setAngle(key)}
-                      className={`tap-target rounded px-2 py-1 text-[11px] font-semibold transition-colors ${angle === key
+                      className={`tap-target rounded px-2 py-1 text-[11px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${angle === key
                         ? 'bg-tawa text-cotton'
                         : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
                         } ${language === 'te' ? 'telugu-text' : ''}`}
@@ -321,7 +337,7 @@ export function FoodViewer3D() {
                     onClick={() => {
                       if (halfAllowed) openViewer(item, 'half')
                     }}
-                    className={`tap-target rounded-md border p-3 text-left transition-colors ${!halfAllowed
+                    className={`tap-target rounded-md border p-3 text-left transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${!halfAllowed
                       ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
                       : effectivePlate === 'half'
                         ? 'border-tawa bg-tawa text-cotton'
@@ -349,7 +365,7 @@ export function FoodViewer3D() {
                   <button
                     type="button"
                     onClick={() => openViewer(item, 'full')}
-                    className={`tap-target rounded-md border p-3 text-left transition-colors ${effectivePlate === 'full'
+                    className={`tap-target rounded-md border p-3 text-left transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${effectivePlate === 'full'
                       ? 'border-tawa bg-tawa text-cotton'
                       : 'border-border bg-background text-foreground hover:border-tawa'
                       }`}

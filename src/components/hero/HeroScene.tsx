@@ -25,6 +25,21 @@ type DragState = {
   lastX: number
 }
 
+function InvalidateBridge({
+  invalidateRef,
+}: {
+  invalidateRef: React.MutableRefObject<(() => void) | null>
+}) {
+  const invalidate = useThree((state) => state.invalidate)
+  useEffect(() => {
+    invalidateRef.current = invalidate
+    return () => {
+      invalidateRef.current = null
+    }
+  }, [invalidate, invalidateRef])
+  return null
+}
+
 /** Applies finger-drag yaw to the truck only, so the studio stays put. */
 function TruckDragRotator({
   drag,
@@ -36,6 +51,7 @@ function TruckDragRotator({
   children: React.ReactNode
 }) {
   const group = useRef<THREE.Group>(null)
+  const invalidate = useThree((state) => state.invalidate)
 
   useFrame((_, delta) => {
     const state = drag.current
@@ -44,7 +60,13 @@ function TruckDragRotator({
     if (!state.dragging && state.velocity !== 0) {
       state.rotation += state.velocity * delta * 60
       state.velocity *= Math.exp(-delta * 5)
-      if (Math.abs(state.velocity) < 0.00002) state.velocity = 0
+      if (Math.abs(state.velocity) < 0.00002) {
+        state.velocity = 0
+      } else {
+        invalidate()
+      }
+    } else if (state.dragging) {
+      invalidate()
     }
     node.rotation.y = state.rotation
   })
@@ -65,7 +87,7 @@ function CameraController({
   controlsRef: React.RefObject<OrbitControlsImpl | null>
   resetSignal: number
 }) {
-  const { camera } = useThree()
+  const { camera, invalidate } = useThree()
   const desiredPos = useRef(new THREE.Vector3(...CAMERA_PRESETS.truck.pos))
   const desiredTarget = useRef(new THREE.Vector3(...CAMERA_PRESETS.truck.target))
   const currentTarget = useRef(new THREE.Vector3(...CAMERA_PRESETS.truck.target))
@@ -86,13 +108,16 @@ function CameraController({
       } else {
         camera.lookAt(currentTarget.current)
       }
+      invalidate()
       return
     }
     isAnimating.current = true
-  }, [preset, resetSignal, camera, controlsRef])
+    invalidate()
+  }, [preset, resetSignal, camera, controlsRef, invalidate])
 
   useFrame((_, delta) => {
     if (!isAnimating.current) return
+    invalidate()
     const step = 1 - Math.exp(-delta * 6)
     camera.position.lerp(desiredPos.current, step)
     if (controlsRef.current) {
@@ -202,11 +227,14 @@ export function HeroCanvas({
     return () => query.removeEventListener('change', update)
   }, [])
   const drag = useRef<DragState>({ rotation: 0, velocity: 0, dragging: false, lastX: 0 })
+  const invalidateRef = useRef<(() => void) | null>(null)
+  const lowPower = softwareGl || !dragEnabled
 
   const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     const state = drag.current
     if (!state.dragging) return
     state.dragging = false
+    if (state.velocity !== 0) invalidateRef.current?.()
     if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
@@ -225,9 +253,9 @@ export function HeroCanvas({
   return (
     <div ref={wrapperRef} className="relative h-full w-full">
       <Canvas
-        shadows={!softwareGl}
-        dpr={softwareGl ? 1 : [1, 1.5]}
-        frameloop={inView && !paused ? 'always' : 'never'}
+        shadows={!lowPower}
+        dpr={softwareGl ? 1 : !dragEnabled ? [1, 1.25] : [1, 1.5]}
+        frameloop={inView && !paused ? (lowPower ? 'demand' : 'always') : 'never'}
         camera={{ position: CAMERA_PRESETS.truck.pos, fov: 42 }}
         onCreated={({ gl }) => {
           // Software renderers (and some mobile GPUs) drop the context when
@@ -278,19 +306,22 @@ export function HeroCanvas({
         <directionalLight position={[-5, 3.5, -4]} intensity={0.7} color="#D9E6F5" />
         <directionalLight position={[1.5, 2.4, 6]} intensity={0.45} color="#FFE7C2" />
 
+        <InvalidateBridge invalidateRef={invalidateRef} />
+
         <Suspense fallback={null}>
           <TruckDragRotator drag={drag} reducedMotion={reducedMotion}>
-            <FoodTruck reducedMotion={reducedMotion} />
+            <FoodTruck reducedMotion={reducedMotion} showSteam={!reducedMotion && !lowPower} />
+            <ContactShadows
+              frames={1}
+              position={[0, -0.44, 0]}
+              opacity={0.34}
+              scale={12}
+              blur={2.4}
+              far={4.5}
+              resolution={lowPower ? 256 : 512}
+              color="#191613"
+            />
           </TruckDragRotator>
-          <ContactShadows
-            position={[0, -0.44, 0]}
-            opacity={0.34}
-            scale={12}
-            blur={2.4}
-            far={4.5}
-            resolution={softwareGl ? 256 : 512}
-            color="#191613"
-          />
         </Suspense>
 
         <CameraController preset={preset} controlsRef={controlsRef} resetSignal={resetSignal} />
@@ -328,6 +359,7 @@ export function HeroCanvas({
             state.lastX = event.clientX
             state.rotation += step
             state.velocity = reducedMotion ? 0 : step
+            invalidateRef.current?.()
           }}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
