@@ -64,6 +64,7 @@ export function TextReveal({
   ...rest
 }: TextRevealProps & Record<string, unknown>) {
   const ref = useRef<HTMLElement>(null)
+  const linesTargetRef = useRef<HTMLSpanElement>(null)
   const textKey = toText(children)
 
   useLayoutEffect(() => {
@@ -73,9 +74,13 @@ export function TextReveal({
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
       const tier = motionTier()
+      const isPhone = tier === 'phone'
       const speed =
-        duration ?? (onLoad ? DUR.hero : tier === 'phone' ? DUR.reveal * 0.86 : DUR.reveal)
-      const step = stagger ?? STAGGER.lines
+        duration ??
+        (onLoad ? (isPhone ? 0.6 : DUR.hero) : isPhone ? 0.5 : DUR.reveal)
+      const step = stagger ?? (isPhone ? 0.06 : STAGGER.lines)
+      const triggerStart = isPhone ? 'top 95%' : 'top 88%'
+      const guardDelay = isPhone ? 0.75 : 2.5
       let played = false
 
       if (mode === 'block') {
@@ -106,8 +111,13 @@ export function TextReveal({
         if (onLoad) {
           play()
         } else {
-          const trigger = ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: play })
-          const guard = gsap.delayedCall(2.5, () => {
+          const trigger = ScrollTrigger.create({
+            trigger: el,
+            start: triggerStart,
+            once: true,
+            onEnter: play,
+          })
+          const guard = gsap.delayedCall(guardDelay, () => {
             if (!played && el.getBoundingClientRect().top < window.innerHeight) play()
           })
           return () => {
@@ -121,10 +131,11 @@ export function TextReveal({
       let split: SplitText | null = null
       let trigger: ScrollTrigger | null = null
       let guard: gsap.core.Tween | null = null
+      const target = linesTargetRef.current ?? el
 
       const build = () => {
         split?.revert()
-        split = SplitText.create(el, {
+        split = SplitText.create(target, {
           type: 'lines',
           mask: 'lines',
           linesClass: 'text-reveal-line',
@@ -157,11 +168,11 @@ export function TextReveal({
         })
       }
 
-      if (onLoad) {
+      if (onLoad || el.getBoundingClientRect().top < window.innerHeight * 0.95) {
         play()
       } else {
-        trigger = ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: play })
-        guard = gsap.delayedCall(2.5, () => {
+        trigger = ScrollTrigger.create({ trigger: el, start: triggerStart, once: true, onEnter: play })
+        guard = gsap.delayedCall(guardDelay, () => {
           if (!played && el.getBoundingClientRect().top < window.innerHeight) play()
         })
       }
@@ -183,7 +194,9 @@ export function TextReveal({
         {children}
       </span>
     ) : (
-      children
+      <span key={textKey} ref={linesTargetRef} className="block">
+        {children}
+      </span>
     )
 
   return createElement(

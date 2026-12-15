@@ -6,6 +6,14 @@ import { useReveal } from '@/lib/useReveal'
 import { TextReveal } from '@/components/motion/TextReveal'
 import { Parallax } from '@/components/motion/Parallax'
 
+const ACCOMPANIMENT_IMAGE: Record<string, string> = {
+  tomato: '/chutneys/tomato.jpg',
+  allam: '/chutneys/allam.jpg',
+  groundnut: '/chutneys/groundnut.jpg',
+  karampodi: '/chutneys/karampodi.jpg',
+  bhaji: '/chutneys/bhaji.jpg',
+}
+
 export function PairingsSection() {
   const { language, t, selectedPairings, togglePairing, clearPairings } = useStore()
   const sectionRef = useRef<HTMLElement>(null)
@@ -81,6 +89,8 @@ export function PairingsSection() {
               const secondaryName = language === 'te' ? item.nameEn : item.nameTe
               const note = language === 'te' ? item.noteTe : item.noteEn
 
+              const imageSrc = ACCOMPANIMENT_IMAGE[item.id]
+
               return (
                 <button
                   key={item.id}
@@ -88,48 +98,64 @@ export function PairingsSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => togglePairing(item.id)}
-                  className={`tap-target flex flex-col justify-between rounded-lg border p-4 text-left transition-[background-color,border-color,transform,color] duration-200 ease-out-expo active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
+                  className={`group tap-target flex flex-col overflow-hidden rounded-lg border text-left transition-[background-color,border-color,transform,color] duration-200 ease-out-expo active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
                     isSelected
                       ? 'border-brass bg-[#26211B] text-cotton'
                       : 'border-white/15 bg-white/[0.03] text-cotton/90 hover:border-white/35 hover:bg-white/[0.06]'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span
-                        className={`font-display text-sm font-bold leading-snug ${
-                          language === 'te' ? 'telugu-text' : ''
-                        }`}
-                      >
-                        {primaryName}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border transition-colors ${
-                          isSelected
-                            ? 'border-brass bg-brass text-cotton'
-                            : 'border-white/25 text-transparent'
-                        }`}
-                      >
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      </span>
+                  {imageSrc && (
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#14110E]">
+                      <img
+                        src={imageSrc}
+                        alt={primaryName}
+                        width={768}
+                        height={576}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <div
-                      className={`mt-0.5 text-[11px] text-cotton/60 ${
-                        language === 'en' ? 'telugu-text' : ''
+                  )}
+
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span
+                          className={`font-display text-sm font-bold leading-snug ${
+                            language === 'te' ? 'telugu-text' : ''
+                          }`}
+                        >
+                          {primaryName}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border transition-colors ${
+                            isSelected
+                              ? 'border-brass bg-brass text-cotton'
+                              : 'border-white/25 text-transparent'
+                          }`}
+                        >
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        </span>
+                      </div>
+                      <div
+                        className={`mt-0.5 text-[11px] text-cotton/60 ${
+                          language === 'en' ? 'telugu-text' : ''
+                        }`}
+                      >
+                        {secondaryName}
+                      </div>
+                    </div>
+
+                    <p
+                      className={`mt-3 text-xs leading-relaxed text-cotton/75 ${
+                        language === 'te' ? 'telugu-text' : ''
                       }`}
                     >
-                      {secondaryName}
-                    </div>
+                      {note}
+                    </p>
                   </div>
-
-                  <p
-                    className={`mt-3 text-xs leading-relaxed text-cotton/75 ${
-                      language === 'te' ? 'telugu-text' : ''
-                    }`}
-                  >
-                    {note}
-                  </p>
                 </button>
               )
             })}

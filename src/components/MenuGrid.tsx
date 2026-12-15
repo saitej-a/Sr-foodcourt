@@ -3,7 +3,7 @@ import { Box, Check, Minus, Plus, Search, X } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { useReveal } from '@/lib/useReveal'
 import { TextReveal } from '@/components/motion/TextReveal'
-import { Flip, MOTION_OK, gsap } from '@/lib/motion'
+import { Flip, MOTION_OK, gsap, motionTier } from '@/lib/motion'
 import { CATEGORY_LABELS } from '@/translations'
 import type { DishCategory, FoodModelPreset, MenuItem, PlateType } from '@/types'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -11,17 +11,17 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 
-const PRESET_SWATCH: Record<FoodModelPreset, string> = {
-  idli: '#BFDBFE',
-  vada: '#60A5FA',
-  bonda: '#3B82F6',
-  pesarattu: '#2563EB',
-  dosa: '#1D4ED8',
-  puri: '#1E40AF',
-  uthappa: '#1E3A8A',
+const DISH_IMAGE: Record<FoodModelPreset, string> = {
+  idli: '/dishes/idli.jpg',
+  vada: '/dishes/vada.jpg',
+  bonda: '/dishes/bonda.jpg',
+  pesarattu: '/dishes/pesarattu.jpg',
+  dosa: '/dishes/dosa.jpg',
+  puri: '/dishes/puri.jpg',
+  uthappa: '/dishes/uthappa.jpg',
 }
 
-function MenuCard({ item }: { item: MenuItem }) {
+function MenuCard({ item, index }: { item: MenuItem; index: number }) {
   const { language, t, tray, addToTray, updateTrayQuantity, openViewer } = useStore()
   const halfAllowed = item.allowHalfPlate !== false
   const [selectedPlate, setSelectedPlate] = useState<PlateType>('full')
@@ -59,20 +59,31 @@ function MenuCard({ item }: { item: MenuItem }) {
     timerRef.current = window.setTimeout(() => setJustAdded(false), 900)
   }
 
+  const dishImage = DISH_IMAGE[item.modelPreset] ?? DISH_IMAGE.dosa
+
   return (
     <Card
       data-reveal="lift"
-      className={`flex h-full flex-col justify-between hover:-translate-y-0.5 hover:border-tawa/60 hover:shadow-md ${!item.available ? 'opacity-65' : ''
+      className={`group flex h-full flex-col justify-between overflow-hidden hover:-translate-y-0.5 hover:border-tawa/60 hover:shadow-md ${!item.available ? 'opacity-65' : ''
         }`}
     >
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-2.5 min-w-0">
-            <span
-              className="mt-1.5 inline-block size-3 shrink-0 rounded-full border border-tawa/25 shadow-inner"
-              style={{ backgroundColor: PRESET_SWATCH[item.modelPreset] }}
-              aria-hidden="true"
-            />
+      <div>
+        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#EFE7D8]">
+          <img
+            src={dishImage}
+            alt={primaryName}
+            width={768}
+            height={576}
+            loading={index < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+            className={`h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03] ${
+              !item.available ? 'grayscale-[45%]' : ''
+            }`}
+          />
+        </div>
+
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <CardTitle
                 className={`text-lg leading-snug ${language === 'te' ? 'telugu-text' : ''}`}
@@ -86,144 +97,146 @@ function MenuCard({ item }: { item: MenuItem }) {
                 {secondaryName}
               </p>
             </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              {totalDishQty > 0 && (
+                <Badge variant="brass" className="font-mono tabular-nums">
+                  {totalDishQty} {t.inTray}
+                </Badge>
+              )}
+              {!item.available ? (
+                <Badge variant="muted">{t.soldOut}</Badge>
+              ) : item.category ? (
+                <Badge variant="default" className={language === 'te' ? 'telugu-text' : ''}>
+                  {CATEGORY_LABELS[language][item.category]}
+                </Badge>
+              ) : null}
+            </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            {totalDishQty > 0 && (
-              <Badge variant="brass" className="font-mono tabular-nums">
-                {totalDishQty} {t.inTray}
-              </Badge>
-            )}
-            {!item.available ? (
-              <Badge variant="muted">{t.soldOut}</Badge>
-            ) : item.category ? (
-              <Badge variant="default" className={language === 'te' ? 'telugu-text' : ''}>
-                {CATEGORY_LABELS[language][item.category]}
-              </Badge>
-            ) : null}
-          </div>
-        </div>
+          {description && (
+            <p
+              className={`copy-pretty mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+                }`}
+            >
+              {description}
+            </p>
+          )}
+        </CardHeader>
+      </div>
 
-        {description && (
-          <p
-            className={`copy-pretty mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
-              }`}
-          >
-            {description}
-          </p>
-        )}
-      </CardHeader>
+      <div>
+        <CardContent className="pb-4">
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={primaryName}>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={selectedPlate === 'half'}
+              disabled={!halfAllowed}
+              onClick={() => {
+                if (halfAllowed) setSelectedPlate('half')
+              }}
+              className={`tap-target rounded-md border px-3 py-2 text-left transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${!halfAllowed
+                ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
+                : selectedPlate === 'half'
+                  ? 'border-tawa bg-tawa text-cotton active:scale-[0.97]'
+                  : 'border-border bg-background text-foreground hover:border-tawa/50 active:scale-[0.97]'
+                }`}
+            >
+              <div
+                className={`flex items-center justify-between gap-1 text-[11px] font-medium ${selectedPlate === 'half' && halfAllowed ? 'text-cotton/75' : 'text-muted-foreground'
+                  } ${language === 'te' ? 'telugu-text' : ''}`}
+              >
+                <span>{t.halfPlate}</span>
+                {!halfAllowed && (
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-terracotta">
+                    {t.halfUnavailable}
+                  </span>
+                )}
+              </div>
+              <div className="mt-0.5 font-mono text-base font-bold tabular-nums">
+                ₹{item.halfPrice}
+              </div>
+            </button>
 
-      <CardContent className="pb-4">
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={primaryName}>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={selectedPlate === 'half'}
-            disabled={!halfAllowed}
-            onClick={() => {
-              if (halfAllowed) setSelectedPlate('half')
-            }}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${!halfAllowed
-              ? 'cursor-not-allowed border-border bg-muted/60 text-muted-foreground opacity-65'
-              : selectedPlate === 'half'
+            <button
+              type="button"
+              role="radio"
+              aria-checked={selectedPlate === 'full'}
+              onClick={() => setSelectedPlate('full')}
+              className={`tap-target rounded-md border px-3 py-2 text-left transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedPlate === 'full'
                 ? 'border-tawa bg-tawa text-cotton'
                 : 'border-border bg-background text-foreground hover:border-tawa/50'
-              }`}
-          >
-            <div
-              className={`flex items-center justify-between gap-1 text-[11px] font-medium ${selectedPlate === 'half' && halfAllowed ? 'text-cotton/75' : 'text-muted-foreground'
-                } ${language === 'te' ? 'telugu-text' : ''}`}
+                }`}
             >
-              <span>{t.halfPlate}</span>
-              {!halfAllowed && (
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-terracotta">
-                  {t.halfUnavailable}
-                </span>
-              )}
-            </div>
-            <div className="mt-0.5 font-mono text-base font-bold tabular-nums">
-              ₹{item.halfPrice}
-            </div>
-          </button>
-
-          <button
-            type="button"
-            role="radio"
-            aria-checked={selectedPlate === 'full'}
-            onClick={() => setSelectedPlate('full')}
-            className={`tap-target rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedPlate === 'full'
-              ? 'border-tawa bg-tawa text-cotton'
-              : 'border-border bg-background text-foreground hover:border-tawa/50'
-              }`}
-          >
-            <div
-              className={`text-[11px] font-medium ${selectedPlate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
-                } ${language === 'te' ? 'telugu-text' : ''}`}
-            >
-              {t.fullPlate}
-            </div>
-            <div className="mt-0.5 font-mono text-base font-bold tabular-nums">
-              ₹{item.fullPrice}
-            </div>
-          </button>
-        </div>
-      </CardContent>
-
-      <CardFooter className="gap-2 pt-0">
-        {plateQty > 0 && item.available ? (
-          <div className="flex h-11 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton sm:h-10">
-            <button
-              type="button"
-              onClick={() => updateTrayQuantity(item.id, selectedPlate, -1)}
-              aria-label={`Remove one ${primaryName}`}
-              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
-            >
-              <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <span className="font-mono text-xs font-bold tabular-nums">
-              {plateQty} × ₹{currentPrice}
-            </span>
-            <button
-              type="button"
-              onClick={() => updateTrayQuantity(item.id, selectedPlate, 1)}
-              aria-label={`Add one more ${primaryName}`}
-              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
-            >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <div
+                className={`text-[11px] font-medium ${selectedPlate === 'full' ? 'text-cotton/75' : 'text-muted-foreground'
+                  } ${language === 'te' ? 'telugu-text' : ''}`}
+              >
+                {t.fullPlate}
+              </div>
+              <div className="mt-0.5 font-mono text-base font-bold tabular-nums">
+                ₹{item.fullPrice}
+              </div>
             </button>
           </div>
-        ) : (
+        </CardContent>
+
+        <CardFooter className="gap-2 pt-0">
+          {plateQty > 0 && item.available ? (
+            <div className="flex h-11 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton sm:h-10">
+              <button
+                type="button"
+                onClick={() => updateTrayQuantity(item.id, selectedPlate, -1)}
+                aria-label={`Remove one ${primaryName}`}
+                className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-[background-color,transform] duration-150 hover:bg-white/10 active:scale-[0.92] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
+              >
+                <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <span className="font-mono text-xs font-bold tabular-nums">
+                {plateQty} × ₹{currentPrice}
+              </span>
+              <button
+                type="button"
+                onClick={() => updateTrayQuantity(item.id, selectedPlate, 1)}
+                aria-label={`Add one more ${primaryName}`}
+                className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-[background-color,transform] duration-150 hover:bg-white/10 active:scale-[0.92] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <Button
+              className="flex-1 gap-1.5 font-semibold"
+              variant={justAdded ? 'leaf' : 'terracotta'}
+              disabled={!item.available}
+              onClick={handleAdd}
+            >
+              {justAdded ? (
+                <Check className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className={`tabular-nums ${language === 'te' ? 'telugu-text' : ''}`}>
+                {justAdded ? t.added : `${t.addToTray} · ₹${currentPrice}`}
+              </span>
+            </Button>
+          )}
+
           <Button
-            className="flex-1 gap-1.5 font-semibold"
-            variant={justAdded ? 'leaf' : 'terracotta'}
-            disabled={!item.available}
-            onClick={handleAdd}
+            variant="outline"
+            size="sm"
+            className="h-10 gap-1.5 px-3"
+            onClick={() => openViewer(item, selectedPlate)}
+            aria-label={`${t.view3d}: ${primaryName}`}
           >
-            {justAdded ? (
-              <Check className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Plus className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span className={`tabular-nums ${language === 'te' ? 'telugu-text' : ''}`}>
-              {justAdded ? t.added : `${t.addToTray} · ₹${currentPrice}`}
+            <Box className="h-4 w-4 text-brass-deep" aria-hidden="true" />
+            <span className={`text-xs font-semibold ${language === 'te' ? 'telugu-text' : ''}`}>
+              {t.view3d}
             </span>
           </Button>
-        )}
-
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-10 gap-1.5 px-3"
-          onClick={() => openViewer(item, selectedPlate)}
-          aria-label={`${t.view3d}: ${primaryName}`}
-        >
-          <Box className="h-4 w-4 text-brass-deep" aria-hidden="true" />
-          <span className={`text-xs font-semibold ${language === 'te' ? 'telugu-text' : ''}`}>
-            {t.view3d}
-          </span>
-        </Button>
-      </CardFooter>
+        </CardFooter>
+      </div>
     </Card>
   )
 }
@@ -275,8 +288,13 @@ export function MenuGrid() {
 
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
-      Flip.from(state, { duration: 0.75, ease: 'token-out', stagger: 0.02 })
-      return () => mm.revert()
+      const tween = Flip.from(state, {
+        duration: motionTier() === 'phone' ? 0.35 : 0.75,
+        ease: 'token-out',
+        stagger: 0.02,
+        simple: true,
+      })
+      return () => tween.kill()
     })
     return () => mm.revert()
   }, [filteredItems])
@@ -390,8 +408,8 @@ export function MenuGrid() {
         </div>
       ) : (
         <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item) => (
-            <MenuCard key={item.id} item={item} />
+          {filteredItems.map((item, index) => (
+            <MenuCard key={item.id} item={item} index={index} />
           ))}
         </div>
       )}

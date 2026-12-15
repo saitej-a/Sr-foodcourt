@@ -7,6 +7,7 @@ import { Switch } from '@/components/ui/switch'
 const NAV_LINKS = [
   { href: '#menu-section', key: 'navMenu' },
   { href: '#pairings-section', key: 'navPairings' },
+  { href: '#gallery-section', key: 'navGallery' },
   { href: '#locations-section', key: 'navLocations' },
 ] as const
 
@@ -41,7 +42,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/[0.98] pt-[env(safe-area-inset-top)] md:bg-background/95 md:backdrop-blur-sm">
       <a
         href="#menu-section"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-tawa focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-cotton"
@@ -105,7 +106,7 @@ export function Header() {
               type="button"
               onClick={() => chooseLanguage('en')}
               aria-pressed={language === 'en'}
-              className={`min-h-9 rounded px-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:px-2 ${
+              className={`min-h-9 rounded px-1.5 transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:px-2 ${
                 language === 'en' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -121,7 +122,7 @@ export function Header() {
               type="button"
               onClick={() => chooseLanguage('te')}
               aria-pressed={language === 'te'}
-              className={`telugu-text min-h-9 rounded px-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:px-1 ${
+              className={`telugu-text min-h-9 rounded px-1.5 transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:px-1 ${
                 language === 'te' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -168,7 +169,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className={`tap-target whitespace-nowrap rounded px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`tap-target inline-flex items-center whitespace-nowrap rounded px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 language === 'te' ? 'telugu-text' : ''
               }`}
             >

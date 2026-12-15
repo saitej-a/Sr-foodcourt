@@ -46,7 +46,7 @@ export function Hero3D() {
     if (!root) return
 
     const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
       // The headline has its own masked reveal (TextReveal); everything else
       // in the copy column follows it.
       const copy = gsap.utils
@@ -65,6 +65,27 @@ export function Hero3D() {
           stage,
           { y: 30, opacity: 0, scale: 0.99, duration: 1.8, clearProps: 'transform,opacity' },
           0.15
+        )
+      }
+    })
+
+    mm.add('(prefers-reduced-motion: no-preference) and (max-width: 767px)', () => {
+      const copy = gsap.utils
+        .toArray<HTMLElement>('[data-hero-copy] > *', root)
+        .filter((el) => el.tagName !== 'H1')
+      const stage = root.querySelector<HTMLElement>('[data-hero-stage]')
+      const tl = gsap.timeline({ defaults: { ease: 'token-out' } })
+
+      tl.from(
+        copy,
+        { y: 12, opacity: 0, duration: 0.5, stagger: 0.06, clearProps: 'transform,opacity' },
+        0.05
+      )
+      if (stage) {
+        tl.from(
+          stage,
+          { y: 14, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' },
+          0.05
         )
       }
     })
@@ -243,7 +264,7 @@ export function Hero3D() {
             )}
 
             {webglOk && (
-              <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-md border border-border bg-card/90 px-2.5 py-1 text-[11px] font-medium text-foreground/85 shadow-sm backdrop-blur-sm">
+              <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-md border border-border bg-card/95 px-2.5 py-1 text-[11px] font-medium text-foreground/85 shadow-sm md:bg-card/90 md:backdrop-blur-sm">
                 <Move3d className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                 <span className={language === 'te' ? 'telugu-text' : ''}>
                   {touchOnly ? t.heroHintTouch : t.heroHint}
@@ -270,7 +291,7 @@ export function Hero3D() {
                       setPreset(key)
                       setResetSignal((n) => n + 1)
                     }}
-                    className={`tap-target rounded-md px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-2.5 sm:py-1.5 sm:text-xs ${preset === key
+                    className={`tap-target rounded-md px-2 py-1 text-[11px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-2.5 sm:py-1.5 sm:text-xs ${preset === key
                       ? 'bg-tawa text-cotton'
                       : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
                       } ${language === 'te' ? 'telugu-text' : ''}`}
@@ -286,7 +307,7 @@ export function Hero3D() {
                   setResetSignal((n) => n + 1)
                 }}
                 aria-label={t.heroResetView}
-                className="tap-target inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
+                className="tap-target inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-secondary hover:text-foreground active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className={language === 'te' ? 'telugu-text' : ''}>{t.heroResetView}</span>
