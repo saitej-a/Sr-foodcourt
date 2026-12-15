@@ -5,6 +5,7 @@ import { Header } from '@/components/Header'
 import { Hero3D } from '@/components/Hero3D'
 import { MenuGrid } from '@/components/MenuGrid'
 import { PairingsSection } from '@/components/PairingsSection'
+import { GallerySection } from '@/components/GallerySection'
 import { LocationsSection } from '@/components/LocationsSection'
 import { FloatingTrayBar, OrderTray } from '@/components/OrderTray'
 import { AnimationProvider } from '@/components/motion/AnimationProvider'
@@ -70,6 +71,7 @@ export default function App() {
               <Hero3D />
               <MenuGrid />
               <PairingsSection />
+              <GallerySection />
               <LocationsSection />
             </main>
             <Footer />

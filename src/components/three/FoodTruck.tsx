@@ -134,7 +134,13 @@ function WheelArch({ position }: { position: [number, number, number] }) {
   )
 }
 
-export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
+export function FoodTruck({
+  reducedMotion,
+  showSteam = !reducedMotion,
+}: {
+  reducedMotion: boolean
+  showSteam?: boolean
+}) {
   const mats = useTruckMaterials()
 
   const sideSign = useDisposable(() =>
@@ -711,7 +717,7 @@ export function FoodTruck({ reducedMotion }: { reducedMotion: boolean }) {
           {mats.charcoal}
         </RoundedBox>
 
-        {!reducedMotion && (
+        {showSteam && (
           <>
             <SteamParticles origin={[0.94, 2.0, -1.15]} count={9} spread={0.16} height={0.62} speed={0.4} size={0.03} />
             <SteamParticles origin={[-0.62, 2.8, -1.62]} count={11} spread={0.16} height={0.9} speed={0.34} size={0.032} />

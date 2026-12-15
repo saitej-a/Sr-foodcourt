@@ -7,6 +7,10 @@ let lenis: Lenis | null = null
 const HEADER_GAP = 16
 const ANCHOR_DURATION = 1.8
 
+function isFinePointerDevice(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
+}
+
 function headerOffset() {
   const header = document.querySelector('header')
   return (header instanceof HTMLElement ? header.offsetHeight : 0) + HEADER_GAP
@@ -57,6 +61,7 @@ export function scrollToId(id: string) {
 export function useSmoothScroll(locked = false) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!isFinePointerDevice()) return
 
     const instance = new Lenis({
       lerp: 0.055,
