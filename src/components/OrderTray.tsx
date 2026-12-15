@@ -113,16 +113,14 @@ export function OrderTray() {
               </div>
               <div>
                 <p
-                  className={`text-sm font-bold text-foreground ${
-                    language === 'te' ? 'telugu-text' : ''
-                  }`}
+                  className={`text-sm font-bold text-foreground ${language === 'te' ? 'telugu-text' : ''
+                    }`}
                 >
                   {t.trayEmpty}
                 </p>
                 <p
-                  className={`mt-1 text-xs text-muted-foreground ${
-                    language === 'te' ? 'telugu-text' : ''
-                  }`}
+                  className={`mt-1 text-xs text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+                    }`}
                 >
                   {t.trayEmptySub}
                 </p>
@@ -151,11 +149,10 @@ export function OrderTray() {
                         key={branch.id}
                         type="button"
                         onClick={() => setSelectedBranchId(branch.id)}
-                        className={`tap-target rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
-                          selectedBranch?.id === branch.id
-                            ? 'border-tawa bg-tawa text-cotton'
-                            : 'border-border bg-card text-foreground hover:border-tawa'
-                        } ${language === 'te' ? 'telugu-text' : ''}`}
+                        className={`tap-target rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${selectedBranch?.id === branch.id
+                          ? 'border-tawa bg-tawa text-cotton'
+                          : 'border-border bg-card text-foreground hover:border-tawa'
+                          } ${language === 'te' ? 'telugu-text' : ''}`}
                       >
                         {language === 'te' ? branch.nameTe : branch.nameEn}
                       </button>
@@ -180,11 +177,10 @@ export function OrderTray() {
                       key={mode}
                       type="button"
                       onClick={() => setDiningMode(mode)}
-                      className={`tap-target rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                        diningMode === mode
-                          ? 'border-tawa bg-tawa text-cotton'
-                          : 'border-border bg-card text-foreground hover:border-tawa/60'
-                      } ${language === 'te' ? 'telugu-text' : ''}`}
+                      className={`tap-target rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${diningMode === mode
+                        ? 'border-tawa bg-tawa text-cotton'
+                        : 'border-border bg-card text-foreground hover:border-tawa/60'
+                        } ${language === 'te' ? 'telugu-text' : ''}`}
                     >
                       {label}
                     </button>
@@ -207,9 +203,8 @@ export function OrderTray() {
                   >
                     <div className="min-w-0 flex-1">
                       <div
-                        className={`truncate font-display font-bold text-foreground ${
-                          language === 'te' ? 'telugu-text' : ''
-                        }`}
+                        className={`truncate font-display font-bold text-foreground ${language === 'te' ? 'telugu-text' : ''
+                          }`}
                       >
                         {dishName}
                       </div>
@@ -278,9 +273,8 @@ export function OrderTray() {
               <div className="flex flex-col gap-1.5 pt-1">
                 <label
                   htmlFor="tray-kitchen-note"
-                  className={`text-xs font-semibold text-muted-foreground ${
-                    language === 'te' ? 'telugu-text' : ''
-                  }`}
+                  className={`text-xs font-semibold text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+                    }`}
                 >
                   {t.trayNoteLabel}
                 </label>

@@ -16,16 +16,14 @@ export function LocationsSection() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
           <div>
             <h2
-              className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${
-                language === 'te' ? 'telugu-text' : ''
-              }`}
+              className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${language === 'te' ? 'telugu-text' : ''
+                }`}
             >
               {t.locationsTitle}
             </h2>
             <p
-              className={`mt-1 text-sm font-medium text-muted-foreground ${
-                language === 'te' ? 'telugu-text' : ''
-              }`}
+              className={`mt-1 text-sm font-medium text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
+                }`}
             >
               {t.locationsSubtitle}
             </p>
@@ -51,9 +49,8 @@ export function LocationsSection() {
                         {name}
                       </CardTitle>
                       <p
-                        className={`mt-0.5 text-xs text-muted-foreground ${
-                          language === 'en' ? 'telugu-text' : ''
-                        }`}
+                        className={`mt-0.5 text-xs text-muted-foreground ${language === 'en' ? 'telugu-text' : ''
+                          }`}
                       >
                         {language === 'en' ? loc.nameTe : loc.nameEn}
                       </p>
