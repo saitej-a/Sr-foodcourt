@@ -8,10 +8,6 @@ let suppressFocusScrollUntil = 0
 const HEADER_GAP = 16
 const TOUCH_SCROLL_DURATION = 1.0
 
-function isFinePointerDevice(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
-}
-
 function headerOffset() {
   const header = document.querySelector('header')
   return (header instanceof HTMLElement ? header.offsetHeight : 0) + HEADER_GAP
@@ -64,18 +60,26 @@ export function scrollToId(id: string) {
  * `locked` pauses scrolling while a dialog, sheet or tray owns the screen.
  */
 export function useSmoothScroll(locked = false) {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!isFinePointerDevice()) return
+  const lockedRef = useRef(locked)
+  lockedRef.current = locked
 
-    const instance = new Lenis({
-      lerp: 0.055,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      smoothWheel: true,
-      autoRaf: false,
-    })
-    lenis = instance
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      const instance = ScrollSmoother.create({
+        wrapper: '#smooth-wrapper',
+        content: '#smooth-content',
+        smooth: 1.05,
+        ease: 'expo.out',
+        smoothTouch: false,
+        effects: true,
+        ignoreMobileResize: true,
+        onFocusIn: () => performance.now() >= suppressFocusScrollUntil,
+      })
+      smoother = instance
+      if (lockedRef.current) {
+        instance.paused(true)
+      }
 
       return () => {
         if (smoother === instance) smoother = null

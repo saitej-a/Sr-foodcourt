@@ -66,14 +66,23 @@ export default function App() {
         <StoreProvider>
           <div className="min-h-dvh bg-background text-foreground">
             <Header />
-            <main className="flex-1">
-              <Hero3D />
-              <MenuGrid />
-              <PairingsSection />
-              <GallerySection />
-              <LocationsSection />
-            </main>
-            <Footer />
+            <SmoothScrolling />
+            <div id="smooth-wrapper" className="overflow-x-clip">
+              <div
+                id="smooth-content"
+                className="flex min-h-dvh flex-col bg-background text-foreground"
+                style={{ paddingTop: 'var(--header-height)' }}
+              >
+                <main className="flex-1">
+                  <Hero3D />
+                  <MenuGrid />
+                  <PairingsSection />
+                  <GallerySection />
+                  <LocationsSection />
+                </main>
+                <Footer />
+              </div>
+            </div>
             <FloatingTrayBar />
             <Suspense fallback={null}>
               <FoodViewer3D />
