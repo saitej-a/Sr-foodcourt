@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MessageCircle, Minus, Phone, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { ACCOMPANIMENTS, PRIMARY_PHONE, PRIMARY_WHATSAPP, useStore } from '@/context/StoreContext'
+import { scrollToId } from '@/lib/smoothScroll'
 import {
   Sheet,
   SheetContent,
@@ -130,7 +131,7 @@ export function OrderTray() {
                 size="sm"
                 onClick={() => {
                   setTrayOpen(false)
-                  document.getElementById('menu-section')?.scrollIntoView({ behavior: 'smooth' })
+                  requestAnimationFrame(() => scrollToId('menu-section'))
                 }}
               >
                 {t.trayBrowseMenu}

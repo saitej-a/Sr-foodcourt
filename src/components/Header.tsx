@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Lock, ShoppingBag } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,19 @@ const NAV_LINKS = [
 export function Header() {
   const { language, toggleLanguage, t, trayCount, setTrayOpen, setAdminOpen } = useStore()
   const [activeHref, setActiveHref] = useState<string>('')
+  const headerRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const syncHeight = () => {
+      document.documentElement.style.setProperty('--header-height', `${el.offsetHeight}px`)
+    }
+    syncHeight()
+    const observer = new ResizeObserver(syncHeight)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   // Which section owns the middle of the screen right now, so the nav can mark
   // it. One observer, observed once: no scroll handler per frame.
@@ -41,7 +54,10 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm"
+    >
       <a
         href="#menu-section"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-tawa focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-cotton"
