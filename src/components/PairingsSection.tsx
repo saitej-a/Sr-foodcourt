@@ -108,7 +108,7 @@ export function PairingsSection() {
                     <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#14110E]">
                       <img
                         src={imageSrc}
-                        alt={primaryName}
+                        alt=""
                         width={768}
                         height={576}
                         loading="lazy"

@@ -185,7 +185,7 @@ export function GallerySection() {
                 >
                   <img
                     src={photo.src}
-                    alt={title}
+                    alt=""
                     width={photo.width}
                     height={photo.height}
                     loading="lazy"
