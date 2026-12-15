@@ -55,7 +55,10 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/[0.98] pt-[env(safe-area-inset-top)] md:bg-background/95 md:backdrop-blur-sm">
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/[0.98] pt-[env(safe-area-inset-top)] md:bg-background/95 md:backdrop-blur-sm"
+    >
       <a
         href="#menu-section"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-tawa focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-cotton"
