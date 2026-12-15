@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Box, Check, Minus, Plus, Search, X } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
+import { useReveal } from '@/lib/useReveal'
+import { TextReveal } from '@/components/motion/TextReveal'
+import { Flip, MOTION_OK, gsap } from '@/lib/motion'
 import { CATEGORY_LABELS } from '@/translations'
 import type { DishCategory, FoodModelPreset, MenuItem, PlateType } from '@/types'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -9,13 +12,13 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 
 const PRESET_SWATCH: Record<FoodModelPreset, string> = {
-  idli: '#D9C8A9',
-  vada: '#C8721D',
-  bonda: '#B8601A',
-  pesarattu: '#6F8C3D',
-  dosa: '#D98B26',
-  puri: '#E09D3B',
-  uthappa: '#CE8132',
+  idli: '#BFDBFE',
+  vada: '#60A5FA',
+  bonda: '#3B82F6',
+  pesarattu: '#2563EB',
+  dosa: '#1D4ED8',
+  puri: '#1E40AF',
+  uthappa: '#1E3A8A',
 }
 
 function MenuCard({ item }: { item: MenuItem }) {
@@ -58,7 +61,8 @@ function MenuCard({ item }: { item: MenuItem }) {
 
   return (
     <Card
-      className={`flex h-full flex-col justify-between hover:border-tawa/60 hover:shadow-md ${!item.available ? 'opacity-65' : ''
+      data-reveal="lift"
+      className={`flex h-full flex-col justify-between hover:-translate-y-0.5 hover:border-tawa/60 hover:shadow-md ${!item.available ? 'opacity-65' : ''
         }`}
     >
       <CardHeader className="pb-3">
@@ -168,12 +172,12 @@ function MenuCard({ item }: { item: MenuItem }) {
 
       <CardFooter className="gap-2 pt-0">
         {plateQty > 0 && item.available ? (
-          <div className="flex h-10 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton">
+          <div className="flex h-11 flex-1 items-center justify-between rounded-md border border-tawa bg-tawa px-1.5 text-cotton sm:h-10">
             <button
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, -1)}
               aria-label={`Remove one ${primaryName}`}
-              className="tap-target inline-flex size-8 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -184,7 +188,7 @@ function MenuCard({ item }: { item: MenuItem }) {
               type="button"
               onClick={() => updateTrayQuantity(item.id, selectedPlate, 1)}
               aria-label={`Add one more ${primaryName}`}
-              className="tap-target inline-flex size-8 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+              className="tap-target inline-flex size-11 items-center justify-center rounded text-cotton transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass sm:size-8"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -252,17 +256,44 @@ export function MenuGrid() {
     { key: 'fried', label: t.categoryFried },
   ]
 
+  const sectionRef = useRef<HTMLElement>(null)
+  useReveal(sectionRef)
+
+  // Filtering re-flows the grid; Flip carries each card from its old slot to
+  // its new one so the change reads as one movement instead of a jump cut.
+  const gridRef = useRef<HTMLDivElement>(null)
+  const flipState = useRef<Flip.FlipState | null>(null)
+  const captureGrid = () => {
+    if (!gridRef.current) return
+    flipState.current = Flip.getState(gridRef.current.children)
+  }
+
+  useLayoutEffect(() => {
+    const state = flipState.current
+    flipState.current = null
+    if (!state) return
+
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      Flip.from(state, { duration: 0.75, ease: 'token-out', stagger: 0.02 })
+      return () => mm.revert()
+    })
+    return () => mm.revert()
+  }, [filteredItems])
+
   return (
-    <section id="menu-section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <section ref={sectionRef} id="menu-section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h2
+          <TextReveal
+            as="h2"
             className={`heading-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl ${language === 'te' ? 'telugu-text' : ''
               }`}
           >
             {t.menuTitle}
-          </h2>
+          </TextReveal>
           <p
+            data-reveal
             className={`mt-1 text-sm font-medium text-muted-foreground ${language === 'te' ? 'telugu-text' : ''
               }`}
           >
@@ -270,7 +301,7 @@ export function MenuGrid() {
           </p>
         </div>
 
-        <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+        <span data-reveal className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
           {filteredItems.length} / {menuItems.length}
         </span>
       </div>
@@ -282,9 +313,12 @@ export function MenuGrid() {
             <button
               key={cat.key}
               type="button"
-              onClick={() => setCategoryFilter(cat.key)}
+              onClick={() => {
+                captureGrid()
+                setCategoryFilter(cat.key)
+              }}
               aria-pressed={categoryFilter === cat.key}
-              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${categoryFilter === cat.key
+              className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform,box-shadow] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${categoryFilter === cat.key
                 ? 'border-tawa bg-tawa text-cotton'
                 : 'border-border bg-card text-foreground/80 hover:border-tawa/50 hover:text-foreground'
                 } ${language === 'te' ? 'telugu-text' : ''}`}
@@ -295,9 +329,12 @@ export function MenuGrid() {
 
           <button
             type="button"
-            onClick={() => setAvailableOnly((v) => !v)}
+            onClick={() => {
+              captureGrid()
+              setAvailableOnly((v) => !v)
+            }}
             aria-pressed={availableOnly}
-            className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${availableOnly
+            className={`tap-target rounded-md border px-3 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${availableOnly
               ? 'border-leaf bg-leaf-soft text-leaf'
               : 'border-border bg-card text-muted-foreground hover:border-tawa/50 hover:text-foreground'
               } ${language === 'te' ? 'telugu-text' : ''}`}
@@ -352,7 +389,7 @@ export function MenuGrid() {
           </Button>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredItems.map((item) => (
             <MenuCard key={item.id} item={item} />
           ))}

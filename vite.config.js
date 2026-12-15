@@ -18,8 +18,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three/')) return 'three-core'
-          if (id.includes('node_modules/@react-three/')) return 'r3f-vendor'
           if (id.includes('node_modules/framer-motion/')) return 'motion-vendor'
         },
       },

@@ -13,7 +13,7 @@ const badgeVariants = cva(
         terracotta: 'border-terracotta/30 bg-terracotta-soft text-terracotta-deep',
         crispy: 'border-border bg-card text-foreground/85',
         muted: 'border-border bg-muted text-muted-foreground',
-        destructive: 'border-terracotta bg-terracotta text-cotton',
+        destructive: 'border-red-700 bg-red-700 text-cotton',
       },
     },
     defaultVariants: {
