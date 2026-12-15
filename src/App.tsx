@@ -19,7 +19,7 @@ const AdminPanel = lazy(() =>
   import('@/components/AdminPanel').then((mod) => ({ default: mod.AdminPanel }))
 )
 
-/** Lenis smooth scrolling, paused whenever a dialog or the tray owns the screen. */
+/** GSAP ScrollSmoother, paused whenever a dialog or the tray owns the screen. */
 function SmoothScrolling() {
   const { trayOpen, viewerState, adminOpen } = useStore()
   useSmoothScroll(trayOpen || viewerState !== null || adminOpen)
@@ -64,8 +64,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AnimationProvider>
         <StoreProvider>
-          <div className="flex min-h-dvh flex-col bg-background text-foreground">
-            <SmoothScrolling />
+          <div className="min-h-dvh bg-background text-foreground">
             <Header />
             <main className="flex-1">
               <Hero3D />

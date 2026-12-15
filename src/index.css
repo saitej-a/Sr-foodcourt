@@ -3,15 +3,19 @@
 @tailwind utilities;
 
 @layer base {
-  /* Keep anchor targets clear of the sticky header */
-  html {
-    scroll-padding-top: 5rem;
+  /* Keep anchor targets clear of the fixed header */
+  :root {
+    --header-height: calc(4rem + 1px + env(safe-area-inset-top));
   }
 
   @media (max-width: 767px) {
-    html {
-      scroll-padding-top: 7.25rem;
+    :root {
+      --header-height: calc(6.75rem + 2px + env(safe-area-inset-top));
     }
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
 
   :root {
@@ -44,7 +48,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: none;
@@ -76,27 +79,7 @@
   }
 }
 
-/* Lenis smooth scrolling — see src/lib/smoothScroll.ts */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
+/* GSAP ScrollSmoother handles smooth scrolling — see src/lib/smoothScroll.ts */
 
 .telugu-text {
   font-family: 'Noto Sans Telugu', 'Public Sans', sans-serif;

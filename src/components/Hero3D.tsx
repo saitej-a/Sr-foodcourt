@@ -108,7 +108,7 @@ export function Hero3D() {
         {
           yPercent: 3,
           ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 1.2 },
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.35 },
         }
       )
       return () => {
@@ -222,7 +222,6 @@ export function Hero3D() {
         <div data-hero-stage className="flex min-w-0 w-full flex-col gap-2.5 lg:col-span-7">
           <div
             data-hero-viewport
-            data-lenis-prevent
             className="relative h-[300px] w-full overflow-hidden rounded-xl border border-border bg-[#E7DCC7] shadow-[0_8px_30px_rgba(25,22,19,0.06)] sm:h-[400px]"
           >
             {webglOk ? (

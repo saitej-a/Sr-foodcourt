@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Lock, ShoppingBag } from 'lucide-react'
 import { useStore } from '@/context/StoreContext'
 import { Button } from '@/components/ui/button'
@@ -14,6 +14,19 @@ const NAV_LINKS = [
 export function Header() {
   const { language, toggleLanguage, t, trayCount, setTrayOpen, setAdminOpen } = useStore()
   const [activeHref, setActiveHref] = useState<string>('')
+  const headerRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const syncHeight = () => {
+      document.documentElement.style.setProperty('--header-height', `${el.offsetHeight}px`)
+    }
+    syncHeight()
+    const observer = new ResizeObserver(syncHeight)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   // Which section owns the middle of the screen right now, so the nav can mark
   // it. One observer, observed once: no scroll handler per frame.
